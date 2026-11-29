@@ -39,6 +39,8 @@ The results panel can reveal both the original and the generated Markdown. To mo
 
 Keeping the destination blank uses `Completed-Originals`, `External-OCR`, or `Pending-Originals` below the configured output folder. For a custom destination, enter an absolute local path outside the input folders or under the job output. Preview lists each action and target and leaves originals and the destination untouched. Preview and Apply pass the job records, including unselected rows, in a private temporary file that Flow removes when the action ends. Apply requires the same selection and plan. Choose a destination whose access and sync settings are suitable for the original files.
 
+Use **Show issues** in a preview or transfer result to find conflicts, changed files and recovery locations across all pages. The button filters the displayed rows. Apply uses the full previewed plan.
+
 ## Network services and purpose
 
 The GitHub release host supplies plugin assets. The Python package index supplies engine dependencies. The legacy CLI defaults to provider none and can explicitly select openai-compatible. Strict conversion, inspection, partial export, handoff and photo metadata are local operations. The user chooses any external transcription tool and initiates uploads separately. Installing a package or downloading a plugin release requires the selected package registry or GitHub. Open external documentation links only when you choose to do so.

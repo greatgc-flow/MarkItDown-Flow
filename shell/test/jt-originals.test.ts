@@ -48,3 +48,27 @@ it.each([
   expect(organize).toHaveBeenCalledWith('copy-ocr', '', false, undefined);
   expect(content.textContent).toContain(`${pathLabel} · ${target}`);
 });
+
+it(R('JT-11 finds a transfer issue on a later page without altering the confirmed plan'), async () => {
+  const rows = Array.from({ length: 80 }, (_, index) => ({
+    relative: `input/ready-${index}.txt`, target: `/output/ready-${index}.txt`, operation: 'move', status: 'ready',
+  }));
+  rows.push({relative: 'input/conflict.txt', target: '/output/conflict.txt', operation: 'move', status: 'destination_conflict'});
+  const organize = jest.fn().mockResolvedValue({status: 'preview', plan: 'full-plan', rows});
+  const modal = new OriginalsModal(createApp(), 'en', 0, organize);
+  modal.open();
+  const content = asFake(modal.contentEl);
+  const button = (label: string) => content.findAll(el => el.tagName === 'button' && el.textContent === label)[0];
+  button('Preview').click();
+  await Promise.resolve();
+  expect(content.textContent).toContain('input/ready-0.txt');
+  expect(content.textContent).not.toContain('input/conflict.txt');
+  button('Show issues (1)').click();
+  expect(content.textContent).toContain('input/conflict.txt');
+  expect(content.textContent).not.toContain('input/ready-0.txt');
+  button('Show all (81)').click();
+  expect(content.textContent).toContain('input/ready-0.txt');
+  button('Show issues (1)').click();
+  button('Apply this plan').click();
+  expect(organize).toHaveBeenLastCalledWith('copy-ocr', '', false, 'full-plan');
+});
