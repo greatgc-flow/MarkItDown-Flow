@@ -1,0 +1,28 @@
+{
+  "reviewer": "cc-docs/claude-code.subagent/claude-opus-5-5",
+  "date": "2026-11-30",
+  "commit": "f2eca75d526db5dd4733e33010f41b06d42bc1eb",
+  "evidence": [
+    "Candidate files reviewed at f2eca75d526db5dd4733e33010f41b06d42bc1eb (tag 2.2.0 resolves to it). SHA-256 values equal the committed blobs: manifest.json a885f30f4e3947ffc49abd35242147885240553d701078ec5d41fac2b78bf0f4, versions.json 779ebc629953334eaf2586776720230e65ddb58c6777e688ab5e3285b51284a1, README.md e48d45b650aee2d7c73e02bb7a00337a50feb56e13e64ad5d5083bbe2cb6636b, LICENSE 96451d9c8100030115d7831b34ce7838a5a2b32e74ac96fbf35ea60c0a32e6cd. Requirements: https://docs.obsidian.md/community-directory/submission-requirements-for-plugins (the old Plugins/Releasing path now returns Not Found), https://docs.obsidian.md/community-directory/developer-policies and https://docs.obsidian.md/Plugins/Releasing/Plugin+guidelines, all fetched 2026-11-30.",
+    "Identity. manifest.json keeps id markitdown-flow, name MarkItDown Flow, author greatgc-flow and authorUrl https://github.com/greatgc-flow. Between tag 2.1.0 and the candidate, manifest.json changed only its version line. The public directory page https://community.obsidian.md/plugins/markitdown-flow shows MarkItDown Flow by greatgc-flow, links to the greatgc-flow/MarkItDown-Flow repository, and currently lists 2.1.0 (the latest GitHub release, published 2026-11-28). The page body already shows the Flow 2.2 README text from the repository, which is expected before publication. The id does not contain obsidian. There is no fundingUrl, which is correct because no donation link is offered.",
+    "Versions. manifest.json version 2.2.0 and minAppVersion 1.14.4. versions.json adds 2.2.0 mapped to 1.14.4 and keeps every earlier mapping from 0.1.0 to 2.1.0. shell/package.json and engine/pyproject.toml both declare 2.2.0. The shell builds against obsidian 1.14.4 (package.json and package-lock), which meets the minAppVersion requirement for the oldest compatible build.",
+    "Description. The manifest description is unchanged from the listed 2.1.0: 'Convert text documents to Markdown and identify originals that need external OCR.' It is 81 characters, which is within 250. It starts with an action verb, does not start with 'This is a plugin', ends with a period, has no emoji or special characters, and capitalizes Markdown and OCR correctly. It still describes 2.2 accurately, because Organize originals acts on originals identified by the same conversion results.",
+    "Commands. 2.2 registers no new command. shell/src/ui/commands.ts (89cae12cc3c997af6e95cf92bf4de3c75a039d585324632d3817e028e90a52e9) registers convert-file, convert-folder, convert-url, view-conversion-history, open-log-folder and run-image-pipeline-selftest. shell/src/main.ts registers inspect-documents, extract-existing-text and reopen-document-results. None of the nine IDs contains the plugin ID, and all are unique. The English names are in sentence case and do not repeat the plugin name. No command declares default hotkeys. Organize originals is a button inside the results modal (strict-results.ts), not a command.",
+    "Desktop only. manifest.json declares isDesktopOnly true. The plugin uses Node APIs (node:fs/promises, node:os, node:path, node:crypto and child processes) through process/node-apis.ts. MarkItDownFlowPlugin.onload returns when Platform.isDesktop is false, before loadNodeApis and before any command registration. README describes Obsidian Desktop, an isolated Python environment and the desktop plugin bundle.",
+    "README disclosures under the developer policies. Network use: #network-services-and-purpose names the GitHub release host, the Python package index and the opt-in legacy openai-compatible provider, and states that the strict operations are local. Files outside the vault: #outside-vault-access and #original-file-transfers explain the interpreter launch, selected inputs, temporary files, ~/.mdflow/jobs, the new ~/.mdflow/original-transfers journals and custom transfer destinations. Accounts and payment: #account-api-key-and-cost says the strict workflow needs no key or paid provider and discloses legacy provider accounts and charges. Telemetry: #telemetry says Flow sends no client telemetry, and ONNX Runtime telemetry is disabled in engine/src/mdflow/__init__.py and shell/src/pure/env.ts. The plugin has no ads, no server-side telemetry and no self-update. Engine installation is manual through BOOTSTRAP.md. #development-and-license credits Ethan Troy's MIT-licensed obsidian-markitdown, and LICENSE carries the notice. The same README was independently verified against candidate behavior in R16_readme_review.yml.",
+    "No listing-owner access was used. Owner authentication, install-via-listing, directory refresh to 2.2.0 and scanner status remain post-release REQ-PKG-19 checks."
+  ],
+  "verdict": "PASS",
+  "listing": {
+    "id": "markitdown-flow",
+    "version": "2.2.0"
+  },
+  "checks": {
+    "identity": "PASS",
+    "manifest_versions": "PASS",
+    "description": "PASS",
+    "commands": "PASS",
+    "desktop_only": "PASS",
+    "readme_disclosures": "PASS"
+  }
+}

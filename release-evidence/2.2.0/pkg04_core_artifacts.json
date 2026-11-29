@@ -1,0 +1,20 @@
+{
+  "reviewer": "cc-supply/claude-code.subagent/claude-opus-5-5",
+  "date": "2026-11-30",
+  "commit": "f2eca75d526db5dd4733e33010f41b06d42bc1eb",
+  "evidence": [
+    "Read the official versioned PyPI JSON https://pypi.org/pypi/markitdown-gc/0.3.12/json (info.name markitdown-gc, info.version 0.3.12, license_expression MIT; two files, neither yanked) and downloaded both files from files.pythonhosted.org into a new empty directory without installing or executing them. markitdown_gc-0.3.12-py3-none-any.whl: 164317 bytes, SHA-256 cd87188603c088992ef958bb4c4507b1876c238ad1eb9c3338439da7405b5052. markitdown_gc-0.3.12.tar.gz: 134519 bytes, SHA-256 42ceecb822079c87dd6e45033cf2607e394bb710645226ebacbff996e36328fd. Sizes and digests match the JSON and the two --hash pins in candidate engine/requirements-reference.txt (markitdown-gc==0.3.12); engine/pyproject.toml and engine/requirements-test.txt require markitdown-gc>=0.3.12,<0.4.",
+    "Read wheel markitdown_gc-0.3.12.dist-info/METADATA and sdist markitdown_gc-0.3.12/PKG-INFO: both declare Name markitdown-gc, Version 0.3.12, License-Expression MIT, License-File LICENSE and License-File ThirdPartyNotices.md; sdist pyproject.toml declares license = \"MIT\" and license-files = [\"LICENSE\", \"ThirdPartyNotices.md\"]. Both files are physically present in the wheel under .dist-info/licenses/ and in the sdist root.",
+    "LICENSE is byte-identical in wheel and sdist (1141 bytes, SHA-256 c2cfccb812fe482101a8f04597dfc5a9991a6b2748266c47ac91b6a5aae15383): the MIT License with Copyright (c) Microsoft Corporation, the notice-preservation condition and the warranty disclaimer. ThirdPartyNotices.md is byte-identical in both (12799 bytes, SHA-256 63e3b6f993facc3954aac2c9cee9f64eacde26102900ddb6ecf8a5f5a1701831): it attributes the incorporated dwml files latex_dict.py and omml.py (shipped as markitdown/converter_utils/docx/math/), documents the modifications as required by Apache-2.0 and includes the full Apache License 2.0 text. Package source files carry SPDX-License-Identifier: MIT headers; no conflicting license was found.",
+    "Re-verified the raw receipts of candidate CI run https://github.com/greatgc-flow/MarkItDown-Flow/actions/runs/46258774781 (v2 candidate checks, push, head_sha f2eca75d526db5dd4733e33010f41b06d42bc1eb, conclusion success) from its acceptance-evidence artifact: runtime-windows-2022/ubuntu-24.04/macos-26 py3.10 and py3.14 each have installed true and the candidate commit, and install-win32/linux/darwin-py3.10/py3.14-compat-env.json each resolve exactly one markitdown-gc 0.3.12 from the PyPI wheel URL with archive SHA-256 cd87188603c088992ef958bb4c4507b1876c238ad1eb9c3338439da7405b5052 (environments win32 AMD64, linux x86_64, darwin arm64; pip 23.0.1 on py3.10 and 26.2.2 on py3.14). The artifacts and install_reports fields are left empty for the evidence workflow producer to fill."
+  ],
+  "verdict": "PASS",
+  "package": "markitdown-gc",
+  "version": "0.3.12",
+  "source": "https://pypi.org/pypi/markitdown-gc/0.3.12/json",
+  "artifacts": [],
+  "install_reports": [],
+  "checks": {
+    "artifact_licenses": "PASS"
+  }
+}

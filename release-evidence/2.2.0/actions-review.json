@@ -1,0 +1,91 @@
+{
+  "reviewer": "cc-supply/claude-code.subagent/claude-opus-5-5",
+  "date": "2026-11-30",
+  "commit": "f2eca75d526db5dd4733e33010f41b06d42bc1eb",
+  "evidence": [
+    "Compared every external uses: reference in .github/workflows/ci.yml, evidence.yml and release.yml at candidate f2eca75d526db5dd4733e33010f41b06d42bc1eb with the docs/renewal/25_PACKAGING.md section 4 table that tools/release_evidence.py action_pins() reads. Exactly six actions are used, each at the table SHA; action_pins() raised no unreviewed-SHA error. The only other uses: is the local reusable ./.github/workflows/ci.yml.",
+    "gh api repos/ACTION/commits/SHA returned the identical 40-hex sha with commit.verification.verified true (reason valid) for all six. gh api repos/ACTION reported owner.login actions, owner.type Organization, owner.id 44036562, archived false, fork false for all six; gh api orgs/actions reported id 44036562, is_verified true (https://github.com/actions). gh api repos/ACTION/git/matching-refs/tags showed each SHA is the target of release tags in the official repository: checkout v7/v7.0.1, setup-python v7/v7.1.0, setup-node v7/v7.1.0, upload-artifact v7/v7.0.2, download-artifact v8/v8.0.2, attest v4/v4.2.2.",
+    "Workflow permissions: ci.yml (push, pull_request, workflow_call; no pull_request_target) has top-level contents: read only. evidence.yml (workflow_dispatch only) has contents: read plus actions: read, needed for gh run download of acceptance-evidence from another run. release.yml has top-level contents: read plus actions: read (cross-run download of named-release-evidence). Only job release.attest adds id-token: write and attestations: write (required by actions/attest for Sigstore OIDC signing and attestation storage) and only job release.publish adds contents: write (draft release creation), downstream of accept-release. No job requests any other scope. All 15 checkouts set persist-credentials: false. GITHUB_TOKEN is passed explicitly only to gh CLI steps and to the two cross-run download-artifact steps. Implementation, runtime and dependencies of GitHub-owned actions are trusted under the explicit section 4 assumption; no dist-source audit was performed."
+  ],
+  "verdict": "PASS",
+  "actions": [
+    {
+      "action": "actions/checkout",
+      "sha": "3d3c42e5aac5ba805825da76410c181273ba90b1",
+      "checks": {
+        "ownership": "PASS",
+        "workflow_permissions": "PASS"
+      },
+      "evidence": [
+        "https://api.github.com/repos/actions/checkout (owner.login actions, Organization id 44036562); https://api.github.com/repos/actions/checkout/commits/3d3c42e5aac5ba805825da76410c181273ba90b1 (sha identical, signature verified, 'prep v7.0.1 release (#2531)'); tags v7 and v7.0.1 point to this SHA.",
+        "Used 15 times (ci.yml 8, evidence.yml 2, release.yml 5); every use sets persist-credentials: false. Jobs run with contents: read, except release.attest (adds id-token/attestations write only for provenance) and release.publish (contents: write only for the release draft)."
+      ],
+      "verification": {}
+    },
+    {
+      "action": "actions/setup-python",
+      "sha": "6d4fd22b20465ccc0f7354476588e8df7c9ca0e0",
+      "checks": {
+        "ownership": "PASS",
+        "workflow_permissions": "PASS"
+      },
+      "evidence": [
+        "https://api.github.com/repos/actions/setup-python (owner.login actions, Organization id 44036562); https://api.github.com/repos/actions/setup-python/commits/6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 (sha identical, signature verified); tags v7 and v7.1.0 point to this SHA.",
+        "Used in ci.yml (7), evidence.yml (1) and release.yml freeze/verify-release/accept-release (3), all in jobs limited to contents: read (plus actions: read in evidence/release); no token input, no cache option, never in the attest or publish write-scoped jobs."
+      ],
+      "verification": {}
+    },
+    {
+      "action": "actions/setup-node",
+      "sha": "949feb2413d6458794dcd2491c4babbbce0c15c1",
+      "checks": {
+        "ownership": "PASS",
+        "workflow_permissions": "PASS"
+      },
+      "evidence": [
+        "https://api.github.com/repos/actions/setup-node (owner.login actions, Organization id 44036562); https://api.github.com/repos/actions/setup-node/commits/949feb2413d6458794dcd2491c4babbbce0c15c1 (sha identical, signature verified); tags v7 and v7.1.0 point to this SHA.",
+        "Used only in ci.yml candidate and jest jobs (2 uses) under top-level contents: read; no token, registry-url or cache inputs; not used in evidence or release write-scoped jobs."
+      ],
+      "verification": {}
+    },
+    {
+      "action": "actions/upload-artifact",
+      "sha": "cf430e030ddbb5b0abf93d22962f4752f3646cd9",
+      "checks": {
+        "ownership": "PASS",
+        "workflow_permissions": "PASS"
+      },
+      "evidence": [
+        "https://api.github.com/repos/actions/upload-artifact (owner.login actions, Organization id 44036562); https://api.github.com/repos/actions/upload-artifact/commits/cf430e030ddbb5b0abf93d22962f4752f3646cd9 (sha identical, signature verified); tags v7 and v7.0.2 point to this SHA.",
+        "15 uses (ci.yml 9, evidence.yml 1, release.yml 5) upload run-scoped artifacts via the runtime artifact service, which needs no GITHUB_TOKEN scope; uploads in release.attest only carry the Sigstore bundle and verifier output, and if-no-files-found: error is set where outputs are mandatory."
+      ],
+      "verification": {}
+    },
+    {
+      "action": "actions/download-artifact",
+      "sha": "9000827ccba6bdab643e8b6fd33ac0654aef8333",
+      "checks": {
+        "ownership": "PASS",
+        "workflow_permissions": "PASS"
+      },
+      "evidence": [
+        "https://api.github.com/repos/actions/download-artifact (owner.login actions, Organization id 44036562); https://api.github.com/repos/actions/download-artifact/commits/9000827ccba6bdab643e8b6fd33ac0654aef8333 (sha identical, signature verified); tags v8 and v8.0.2 point to this SHA.",
+        "22 uses (ci.yml 9, release.yml 13). Same-run downloads need no token. Only the two cross-run named-release-evidence steps (verify-release, accept-release) pass run-id and github-token, covered by the workflow-level actions: read; downloads inside publish fetch same-run artifacts only."
+      ],
+      "verification": {}
+    },
+    {
+      "action": "actions/attest",
+      "sha": "1e69f48acb82d1966a394da916b4c1698aa569d6",
+      "checks": {
+        "ownership": "PASS",
+        "workflow_permissions": "PASS"
+      },
+      "evidence": [
+        "https://api.github.com/repos/actions/attest (owner.login actions, Organization id 44036562); https://api.github.com/repos/actions/attest/commits/1e69f48acb82d1966a394da916b4c1698aa569d6 (sha identical, signature verified); tags v4 and v4.2.2 point to this SHA, matching the table's 'v4 at verification' and the workflow comment v4.2.2.",
+        "Single use in release.yml job attest, which alone is granted contents: read, id-token: write and attestations: write, the minimum documented for build provenance; it runs after freeze verifies the tested subjects, checkout has persist-credentials: false, and the bundle is checked with gh attestation verify pinned to the release.yml signer workflow and source digest."
+      ],
+      "verification": {}
+    }
+  ]
+}
