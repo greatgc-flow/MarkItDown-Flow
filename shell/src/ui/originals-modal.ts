@@ -21,6 +21,8 @@ const statusLabels: Record<string, [string, string]> = {
   io_error: ['File operation failed', '파일 작업 실패'],
 };
 
+const routineStatuses = new Set(['ready', 'identical_destination', 'copied', 'moved', 'already_present']);
+
 export class OriginalsModal extends Modal {
   private mode: OriginalMode = 'copy-ocr';
   private destination = '';
@@ -120,19 +122,22 @@ export class OriginalsModal extends Modal {
     }
     summary.createEl('p', {text: Array.from(counts, ([label, count]) => `${label} ${count}`).join(' · ')});
     if (plan.journal) summary.createEl('p', {text: `${this.t('Transfer record', '처리 기록')} — ${plan.journal}`});
+    const issues = plan.rows.filter(row => !routineStatuses.has(row.status));
+    const filter = issues.length && issues.length < plan.rows.length ? new Setting(summary) : undefined;
     const controls = summary.createDiv();
     const list = summary.createDiv();
+    let visibleRows = plan.rows;
     let page = 0;
     const render = () => {
       controls.empty();
       list.empty();
       const start = page * 25;
-      new Setting(controls).setName(`${start + 1}–${Math.min(start + 25, plan.rows.length)} / ${plan.rows.length}`)
+      new Setting(controls).setName(`${start + 1}–${Math.min(start + 25, visibleRows.length)} / ${visibleRows.length}`)
         .addButton(b => b.setButtonText('‹').setTooltip(this.t('Previous page', '이전 페이지')).setDisabled(!page)
           .onClick(() => { page--; render(); }))
         .addButton(b => b.setButtonText('›').setTooltip(this.t('Next page', '다음 페이지'))
-          .setDisabled(start + 25 >= plan.rows.length).onClick(() => { page++; render(); }));
-      for (const row of plan.rows.slice(start, start + 25)) {
+          .setDisabled(start + 25 >= visibleRows.length).onClick(() => { page++; render(); }));
+      for (const row of visibleRows.slice(start, start + 25)) {
         const operation = row.operation === 'move' ? this.t('Move', '이동') : this.t('Copy', '복사');
         const path = row.status === 'move_reverted'
           ? `${this.t('Attempted destination', '이동 시도 목적지')} · ${row.target}`
@@ -141,6 +146,18 @@ export class OriginalsModal extends Modal {
           .setDesc(`${operation} · ${labels(row.status)} · ${path}`);
       }
     };
+    filter?.addButton(button => {
+      const updateLabel = () => button.setButtonText(visibleRows === plan.rows
+        ? `${this.t('Show issues', '문제 항목만 보기')} (${issues.length})`
+        : `${this.t('Show all', '전체 보기')} (${plan.rows.length})`);
+      updateLabel();
+      button.onClick(() => {
+        visibleRows = visibleRows === plan.rows ? issues : plan.rows;
+        page = 0;
+        updateLabel();
+        render();
+      });
+    });
     render();
   }
 }
