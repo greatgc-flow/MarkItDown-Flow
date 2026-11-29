@@ -62,9 +62,13 @@ def action(args, emit):
         list(candidates(rows, args.mode)), args.destination,
         move=args.mode != "copy-ocr", expected_plan=args.apply, journal_dir=args.journal_dir,
     )
-    for row in result.pop("rows"):
+    transfers = result.pop("rows")
+    for row in transfers:
         emit({"kind": "transfer", **{
             field: row[field] for field in ("relative", "target", "operation", "status", "recovery_path") if field in row
         }})
     emit({"kind": "summary", **result})
-    return 2 if result["status"] == "plan_changed" else 0
+    failed = result["status"] == "applied" and any(
+        row["status"] not in {"moved", "copied", "already_present"} for row in transfers
+    )
+    return 2 if failed or result["status"] == "plan_changed" else 0

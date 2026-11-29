@@ -45,7 +45,7 @@ export async function runOriginals(
         result.status = record.status;
       } else throw Error('Invalid transfer record');
     }));
-  if (!result.status || (code !== 0 && !(code === 2 && ['plan_changed', 'upgrade_core'].includes(result.status)))) {
+  if (!result.status || (code !== 0 && !(code === 2 && ['applied', 'plan_changed', 'upgrade_core'].includes(result.status)))) {
     throw Error('Incomplete transfer response');
   }
   return result;
