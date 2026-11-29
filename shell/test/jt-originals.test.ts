@@ -22,3 +22,22 @@ it(R('JT-11 organizing selected originals requires preview and reuses the exact 
   button('Apply this plan').click();
   expect(organize).toHaveBeenLastCalledWith('copy-ocr', '', true, 'test-plan');
 });
+
+it.each([
+  ['en', 'Preview', 'including rows hidden by filters', 'Attempted destination'],
+  ['ko', '미리보기', '필터로 숨긴 행까지', '이동 시도 목적지'],
+] as const)('describes whole-job scope and a reverted move destination in %s', async (locale, preview, scope, pathLabel) => {
+  const target = '/output/문서.pdf';
+  const organize = jest.fn().mockResolvedValue({
+    status: 'applied',
+    rows: [{relative: '문서.pdf', target, operation: 'move', status: 'move_reverted'}],
+  });
+  const modal = new OriginalsModal(createApp(), locale, 0, organize);
+  modal.open();
+  const content = asFake(modal.contentEl);
+  expect(content.textContent).toContain(scope);
+  content.findAll(el => el.tagName === 'button' && el.textContent === preview)[0].click();
+  await Promise.resolve();
+  expect(organize).toHaveBeenCalledWith('copy-ocr', '', false, undefined);
+  expect(content.textContent).toContain(`${pathLabel} · ${target}`);
+});
