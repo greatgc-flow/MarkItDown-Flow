@@ -1,10 +1,10 @@
-# MarkItDown Flow 2.1
+# MarkItDown Flow 2.2
 
 Convert local documents to Markdown in Obsidian Desktop. Flow saves a complete note only when the document qualifies for direct text conversion. A PDF with 99 text pages and a single scanned page stays in the external OCR queue. You can inspect the original, extract its existing text to a separate partial note, or hand it to a transcription tool of your choice.
 
 ## Setup
 
-Use an isolated Python environment and the matching desktop plugin bundle. The 2.1 candidate requires markitdown-gc 0.3.10 or newer in the 0.3 series. Under Settings → MarkItDown Flow, enter the absolute path to the environment's Python and choose an output directory relative to the vault. Setup checks the interpreter, dependencies and protocol. The desktop plugin uses isolated Python and an argument array. Installation, upgrade and rollback instructions are in [BOOTSTRAP.md](engine/BOOTSTRAP.md).
+Use an isolated Python environment and the matching desktop plugin bundle. Flow 2.2 requires markitdown-gc 0.3.12 or newer in the 0.3 series. Under Settings → MarkItDown Flow, enter the absolute path to the environment's Python and choose an output directory relative to the vault. Setup checks the interpreter, dependencies and protocol. The desktop plugin uses isolated Python and an argument array. Installation, upgrade and rollback instructions are in [BOOTSTRAP.md](engine/BOOTSTRAP.md).
 
 ## Convert, inspect or hand off
 

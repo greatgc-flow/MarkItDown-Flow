@@ -41,7 +41,7 @@ it(R('JT-17 the actual packaged version response passes the complete gate and ma
   expect(gate.info).toMatchObject(Object.fromEntries(VERSION_REQUIRED_FIELDS.map((key) => [key, fx71Manifest().engine[key]])));
   // Supported recording host (M4 P-03): Python 3.14.x inside the 3.10-3.14 policy, Core 0.3.9 reference baseline.
   expect(releaseSegment(gate.info.python)).toEqual(releaseSegment(fx71Manifest().engine.python as string));
-  expect(gate.info['markitdown-gc']).toBe('0.3.10');
+  expect(gate.info['markitdown-gc']).toBe('0.3.12');
   expect(evaluateVersionResponse(fx71Text('version.json')).enabled).toBe(true);
   expect(gate.info.protocol).toBe(2);
   expect(gate.info.triage_schema).toBe(1);
@@ -101,15 +101,15 @@ it(R('JT-17 protocol 2, schema 2, string protocol, wrong Pillow, wrong renderer 
   }
 });
 
-it(R('JT-17 engine and Core ranges follow SPEC (engine >=2.0,<2.1 on the release segment; Core >=0.3.9,<0.4); malformed text blocks'), () => {
+it(R('JT-17 engine and Core ranges follow SPEC (engine >=2.2,<2.3 on the release segment; Core >=0.3.12,<0.4); malformed text blocks'), () => {
   const base = JSON.parse(fx71Text('version.json')) as Record<string, unknown>;
   const withField = (key: string, value: unknown): string => JSON.stringify({ ...base, [key]: value });
-  expect(evaluateVersionResponse(withField('mdflow', '2.1.0'), RELEASE_LOCK).enabled).toBe(true);
-  expect(evaluateVersionResponse(withField('mdflow', '2.1.3'), RELEASE_LOCK).enabled).toBe(true);
-  expect(evaluateVersionResponse(withField('mdflow', '2.1.0.dev0'), RELEASE_LOCK).enabled).toBe(true);
-  for (const bad of ['2.0.2', '2.2.0', '1.9.9', '3.0.0', 'latest']) expect(blocked(evaluateVersionResponse(withField('mdflow', bad), RELEASE_LOCK)).reason).toBe('engine');
-  expect(evaluateVersionResponse(withField('markitdown-gc', '0.3.10'), RELEASE_LOCK).enabled).toBe(true);
-  for (const bad of ['0.3.4', '0.3.5', '0.3.6', '0.3.7', '0.3.8', '0.4.0', '1.0.0']) expect(blocked(evaluateVersionResponse(withField('markitdown-gc', bad), RELEASE_LOCK)).reason).toBe('core');
+  expect(evaluateVersionResponse(withField('mdflow', '2.2.0'), RELEASE_LOCK).enabled).toBe(true);
+  expect(evaluateVersionResponse(withField('mdflow', '2.2.3'), RELEASE_LOCK).enabled).toBe(true);
+  expect(evaluateVersionResponse(withField('mdflow', '2.2.0.dev0'), RELEASE_LOCK).enabled).toBe(true);
+  for (const bad of ['2.1.0', '2.3.0', '1.9.9', '3.0.0', 'latest']) expect(blocked(evaluateVersionResponse(withField('mdflow', bad), RELEASE_LOCK)).reason).toBe('engine');
+  expect(evaluateVersionResponse(withField('markitdown-gc', '0.3.12'), RELEASE_LOCK).enabled).toBe(true);
+  for (const bad of ['0.3.4', '0.3.5', '0.3.6', '0.3.7', '0.3.8', '0.3.11', '0.4.0', '1.0.0']) expect(blocked(evaluateVersionResponse(withField('markitdown-gc', bad), RELEASE_LOCK)).reason).toBe('core');
   expect(blocked(evaluateVersionResponse(withField('platform', ''), RELEASE_LOCK)).reason).toBe('platform');
   expect(blocked(evaluateVersionResponse(withField('pillow', 13), RELEASE_LOCK))).toEqual({ reason: 'bad_type', field: 'pillow' });
   for (const text of ['', 'not json', '[]', 'null', '{"mdflow": "2.0.0"} trailing']) expect(blocked(evaluateVersionResponse(text, RELEASE_LOCK)).reason).toMatch(/not_json|missing_field/);
@@ -152,8 +152,8 @@ it(R('JT-17 version syntax matches both steps of the package gate (test_pt_relea
   const reasonOf: Record<string, string> = { python: 'python', mdflow: 'engine', 'markitdown-gc': 'core', pypdfium2: 'pypdfium2', pillow: 'pillow' };
   const tGen96: [string, string, boolean][] = [
     ['python', '3.14garbage', false], ['python', '3.14.0rc1', true],
-    ['mdflow', '2.0.0???', false], ['mdflow', '2.1.0.dev0', true],
-    ['markitdown-gc', '0.3.6???', false], ['markitdown-gc', '0.3.10rc1', true],
+    ['mdflow', '2.0.0???', false], ['mdflow', '2.2.0.dev0', true],
+    ['markitdown-gc', '0.3.6???', false], ['markitdown-gc', '0.3.12rc1', true],
     ['pypdfium2', '5.15.1???', false], ['pypdfium2', ' 5.15.1', false],
     ['pypdfium2', '5.15.2rc1', true], ['pypdfium2', '5.15.2.post1', true],
     ['pillow', '13.0.0???', false], ['pillow', '13.0.0+local', true],
@@ -166,7 +166,7 @@ it(R('JT-17 version syntax matches both steps of the package gate (test_pt_relea
   for (const [field, value] of [['pypdfium2', '5.15.1abc'], ['pillow', '13.0.0..1'], ['mdflow', '2.0.0+'], ['markitdown-gc', '0.3.6a1b2'], ['python', '3.14.2garbage']]) {
     expect(blocked(evaluateVersionResponse(withField(field, value)))).toEqual({ reason: reasonOf[field], field });
   }
-  for (const [field, value] of [['pypdfium2', '5.15.2-1'], ['pillow', '13.0.0+local'], ['mdflow', '2.1.0rc1'], ['markitdown-gc', '0.3.10.post1'], ['python', '3.14.0rc1']]) {
+  for (const [field, value] of [['pypdfium2', '5.15.2-1'], ['pillow', '13.0.0+local'], ['mdflow', '2.2.0rc1'], ['markitdown-gc', '0.3.12.post1'], ['python', '3.14.0rc1']]) {
     expect({ field, value, enabled: evaluateVersionResponse(withField(field, value)).enabled }).toEqual({ field, value, enabled: true });
   }
 });

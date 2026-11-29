@@ -126,9 +126,9 @@ def _check_core() -> None:
     except metadata.PackageNotFoundError:
         raise RuntimeError("markitdown-gc is not installed") from None
     match = re.fullmatch(r"0\.3\.(\d+)(.*)", version)
-    if not match or int(match[1]) < 10 or (int(match[1]) == 10 and match[2] and
+    if not match or int(match[1]) < 12 or (int(match[1]) == 12 and match[2] and
                                         not match[2].startswith((".post", "+"))):
-        raise RuntimeError("markitdown-gc must be >=0.3.10,<0.4")
+        raise RuntimeError("markitdown-gc must be >=0.3.12,<0.4")
 
 
 def _print(value: object, *, pretty: bool = False) -> None:
@@ -389,7 +389,7 @@ def main(argv: list[str] | None = None) -> int:
             try:
                 from markitdown.document_inspection import inspect_pdf
             except ImportError:
-                return _error("E_CORE_VERSION", "Install markitdown-gc >=0.3.10,<0.4 for strict inspection.")
+                return _error("E_CORE_VERSION", "Install markitdown-gc >=0.3.12,<0.4 for strict inspection.")
             return strict_workflow.run(args.paths, mode="preview" if preview else args.command_name,
                                        out=args.out, emit=_print, expected=args.expected_sha256, exclude=args.exclude, member=args.member)
         if args.command_name == "legacy-run":

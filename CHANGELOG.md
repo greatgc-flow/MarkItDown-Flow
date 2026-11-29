@@ -1,5 +1,12 @@
 # Changelog
 
+## 2.2.0 — Organize original files
+
+- Preview local moves and copies for completed documents, OCR inputs and unresolved documents. Keep the input folder structure, check content before moving, and report conflicts without overwriting files.
+- Extract selected OCR members from nested ZIPs while retaining mixed archives. Move a completed archive only when its member notes are verified.
+- Keep filenames, exclusion reasons and actions readable in narrow results dialogs.
+- Upgrade both the shell and engine. This release uses markitdown-gc 0.3.12 or a compatible later 0.3.x release. Follow the attached `BOOTSTRAP.md` to install or roll back.
+
 ## 2.1.0 — Strict local Markdown conversion
 
 - Inspect each PDF for existing text and route the entire document to external OCR when any page needs it. Explicit partial exports preserve physical page numbers and omission markers.
