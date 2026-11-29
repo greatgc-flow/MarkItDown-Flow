@@ -69,10 +69,10 @@ export interface VersionPolicy {
    */
   pythonMin: Semver;
   pythonMaxExclusive: Semver;
-  /** Engine `>=2.0.0,<2.1.0` on the release segment (pre-release suffixes ignored). */
+  /** Engine `>=2.2.0,<2.3.0` on the release segment (pre-release suffixes ignored). */
   engineMin: Semver;
   engineMaxExclusive: Semver;
-  /** Core `>=0.3.9,<0.4`. */
+  /** Core `>=0.3.12,<0.4`. */
   coreMin: Semver;
   coreMaxExclusive: Semver;
   /**
@@ -88,13 +88,13 @@ export interface VersionPolicy {
   triageSchema: 1;
 }
 
-/** Compatibility policy for 2.0.0; the CI reference environment (pypdfium2 5.15.1, Pillow 13.0.0) lies inside. */
+/** Compatibility policy for the published shell and its engine. */
 export const RELEASE_LOCK: VersionPolicy = {
   pythonMin: [3, 10, 0],
   pythonMaxExclusive: [3, 15, 0],
-  engineMin: [2, 1, 0],
-  engineMaxExclusive: [2, 2, 0],
-  coreMin: [0, 3, 10],
+  engineMin: [2, 2, 0],
+  engineMaxExclusive: [2, 3, 0],
+  coreMin: [0, 3, 12],
   coreMaxExclusive: [0, 4, 0],
   pypdfium2Min: [5, 15, 2],
   pypdfium2MaxExclusive: [6, 0, 0],

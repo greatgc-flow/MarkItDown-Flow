@@ -1,8 +1,8 @@
-# Handoff for the 2.1.0 release candidate
+# Handoff for the 2.2.0 release candidate
 
-The strict workflow requires Core 0.3.10 and protocol 2. See [the implementation specification](../strict-markdown/PRE_TDD_SPEC_EN.md) for classification and partial-export rules.
+The strict workflow requires Core 0.3.12 and protocol 2. See [the implementation specification](../strict-markdown/PRE_TDD_SPEC_EN.md) for classification and partial-export rules.
 
-FX-71 was re-recorded from the candidate engine on Core 0.3.10. Historical 2.0 release evidence below belongs to the earlier candidate.
+FX-71 was re-recorded from the candidate engine on Core 0.3.12. Historical 2.0 release evidence below belongs to the earlier candidate.
 
 Release rule (R35, owner decision): 2.0.0 ships at `SCORE 99/100 (automated 93/93, manual 6/7); MAN-04 deferred: post-release (R35)`; the owner supplies MAN-04 after publication (`trace.py score --post-release`). argon's earlier 89/100 HOLD in [FINAL_argon_acceptance.md](review/FINAL_argon_acceptance.md) predates R35 and is superseded.
 

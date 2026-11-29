@@ -1,6 +1,6 @@
 {
-  "mdflow": "2.1.0",
-  "markitdown-gc": "0.3.10",
+  "mdflow": "2.2.0",
+  "markitdown-gc": "0.3.12",
   "pypdfium2": "5.15.2",
   "python": "3.12.14",
   "platform": "Linux-6.18.57-x86_64-with-glibc2.41",

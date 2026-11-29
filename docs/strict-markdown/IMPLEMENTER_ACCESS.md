@@ -5,3 +5,11 @@ Codex primary implemented the strict workflow on the maintained 2.0.2 baseline a
 I did not consult v1 plugin implementation files, v1 styles or v1 tests to implement the 2.1 shell. Checking project history, release metadata, attribution notices and the 2.0.2 README served the compatibility and licensing review. The earlier v2 clean-room access record is at [MAN01_access_record.md](../renewal/review/MAN01_access_record.md). This declaration covers my work on the 2.1 change. The independent reviewer records their own findings separately.
 
 Implementer identity: codex-primary/codex/GPT-6.
+
+## Shell input declaration for the 2.2 review and release preparation
+
+I used the maintained Flow v2 shell and tests after the layout and original-transfer changes, the owner's workflow requirements, the maintained Flow and Core implementations, and the TypeScript types from the project's pinned Obsidian package. The inputs for the review corrections included the package's English and Korean labels and findings from the independent language, privacy and clean-room reviews. I reviewed the integrated v2 file history for PRs #29 and #30 and the repository's existing MIT notice. I did not consult retired v1 implementation files, styles or tests for these corrections or the release preparation.
+
+This declaration covers the review corrections and release preparation. The independent reviewer still verifies the exact release candidate and its inherited changes.
+
+Implementer identity: codex-primary/codex/GPT-6.

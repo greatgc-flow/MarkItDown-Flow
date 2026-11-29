@@ -8,8 +8,8 @@
     "python": "3.12.14"
   },
   "engine": {
-    "mdflow": "2.1.0",
-    "markitdown-gc": "0.3.10",
+    "mdflow": "2.2.0",
+    "markitdown-gc": "0.3.12",
     "pypdfium2": "5.15.2",
     "pillow": "13.0.0",
     "python": "3.12.14",
@@ -29,7 +29,7 @@
   "engine_source": {
     "package": "mdflow",
     "files": 33,
-    "sha256": "f1118d36015299ded46e407f461215f0acbb2a27be6ee224b880885d670b6fdd",
+    "sha256": "caff47bd4ab1069be5223b7f6aaecd902d8892d1a53e1e8b4008338c2bec2d47",
     "scope": "mdflow/**/*.py, sorted relative names + LF-normalized bytes; path not recorded"
   },
   "placeholder": {
@@ -42,32 +42,32 @@
       "derived_from": "approve-required.progress.jsonl",
       "transform": "t_crlf",
       "description": "LF to CRLF",
-      "bytes": 35947,
-      "sha256": "293ec7115fcde281b630dc3f1b6d84fd3abea7565ff53ca6df188bef7f78fe3c"
+      "bytes": 35944,
+      "sha256": "c78ba45105ac9ff62be0b86c02a2b017f1bb0654f2411af56e5c3bb2fa41c962"
     },
     "approve-required.crlf.split.json": {
       "kind": "derived",
       "derived_from": "approve-required.progress.jsonl",
       "transform": "t_split_crlf",
       "description": "UTF-8 / CR|LF split chunks (CRLF)",
-      "bytes": 49030,
-      "sha256": "dbe39d23cf74c80a940574d6a7b8b865259e5183e42ed935d790c64c96ec2b5c"
+      "bytes": 49022,
+      "sha256": "c4c74123edd057548557fc0925dfe93c37e5655e3c4d00b3a85076fb8da96be1"
     },
     "approve-required.line-65536.jsonl": {
       "kind": "derived",
       "derived_from": "approve-required.progress.jsonl",
       "transform": "t_line_exact_limit",
       "description": "one valid line of exactly 65536 bytes (allowed)",
-      "bytes": 101199,
-      "sha256": "57e40567447a8c20de56a1e90aa62c3d4f85ac9377b29c33d65c5af4ea54f019"
+      "bytes": 101196,
+      "sha256": "233d628209e28c96c495361ca2056c890a156390058fe13d0bb64d3926029288"
     },
     "approve-required.line-65537.jsonl": {
       "kind": "derived",
       "derived_from": "approve-required.progress.jsonl",
       "transform": "t_line_over_limit",
       "description": "one line of 65537 bytes (over the limit)",
-      "bytes": 101200,
-      "sha256": "0df73c0e2e6634924e818cd7461d949f9a7357180c886f3939b41d2e702a872f"
+      "bytes": 101197,
+      "sha256": "4b82aaa8dfff0388fc15f771e7f6d03a349b4d8d3132a6aa96ae47c644facdb3"
     },
     "approve-required.progress.jsonl": {
       "kind": "recorded",
@@ -95,8 +95,8 @@
       "env_names": [
         "MDFLOW_API_KEY"
       ],
-      "bytes": 35662,
-      "sha256": "0eb32ec0ce63cd9b44390d8e1d0cf3980aea4696355c9005fb9f875e43752773",
+      "bytes": 35659,
+      "sha256": "f152926e4097c14e577f2fe3b3c3539bf20c4ea17374e2366bd9eb7c8a75195c",
       "eol": "lf",
       "note": "no --yes: one approve_required summary event per file needing consent; exit 3"
     },
@@ -105,8 +105,8 @@
       "derived_from": "approve-required.progress.jsonl",
       "transform": "t_split",
       "description": "UTF-8 / line-break split chunks (LF)",
-      "bytes": 48584,
-      "sha256": "129f549f466d63bb79716dcfee7ac5571c1786bda6f86c291561d21bdf0376ee"
+      "bytes": 48576,
+      "sha256": "4901b3d3fc5081c4544b72a3ee2ad20ac50a6b0d863d25c686b0aabdd2ab7822"
     },
     "approve-required.stdout.json": {
       "kind": "recorded",
@@ -135,7 +135,7 @@
         "MDFLOW_API_KEY"
       ],
       "bytes": 109849,
-      "sha256": "d3c1dafdf2562814638d7e0b23760a4d5575c49656fae58a399e5c3af0f004a8",
+      "sha256": "1735ff7cc91ebc8d5c104896dd50dacad993523c12e59d12fac33ceb1f948380",
       "eol": "lf",
       "note": "no --yes: one approve_required summary event per file needing consent; exit 3"
     },
@@ -144,8 +144,8 @@
       "derived_from": "approve-required.progress.jsonl",
       "transform": "t_unknown_events",
       "description": "unknown ev values + additive field inserted",
-      "bytes": 44806,
-      "sha256": "e1d50f6b8f6e281f63a1dd52e2990d2b9ec84816ed356e1854d6969f54782837"
+      "bytes": 44803,
+      "sha256": "d89410657211df63a2417bb0c4771278cb2d469b6fae8595c460c18e5d004e07"
     },
     "approve-required.unterminated-70000.jsonl": {
       "kind": "derived",
@@ -153,7 +153,7 @@
       "transform": "t_unterminated_oversize",
       "description": "70000-byte unterminated tail line",
       "bytes": 70196,
-      "sha256": "10c0fd9d5bddebe3d6f1ecedd9999f50f2c7c8edc8ea578bba97d49f76e20659"
+      "sha256": "5e857b263f44b985517f1dfeb232a9d4a4198874958d4d49f5297dfcd75bee2c"
     },
     "consent-1-plan.stdout.json": {
       "kind": "recorded",
@@ -211,8 +211,8 @@
       ],
       "exit": 3,
       "env_names": [],
-      "bytes": 9440,
-      "sha256": "d79066e06692ec9a6680101f48966fb8c629be8637a6182e2942f6f007a74c14",
+      "bytes": 9443,
+      "sha256": "6edc0fa3fe96f9502c65916e3eb1f1f819753ad22743ab51e4f1df7ef5fe8365",
       "eol": "lf"
     },
     "consent-2-pending.stdout.json": {
@@ -244,7 +244,7 @@
       "exit": 3,
       "env_names": [],
       "bytes": 8779,
-      "sha256": "eda5b81cf12e056def70b8886c7982dc6e9c58048ce1c580f6ee3e8436b5588b",
+      "sha256": "17f4677d27ec415432b40a0e020266ff50276d94a676601fbbe77e4cdea0234c",
       "eol": "lf"
     },
     "consent-3-partial.progress.jsonl": {
@@ -279,8 +279,8 @@
       ],
       "exit": 3,
       "env_names": [],
-      "bytes": 9100,
-      "sha256": "39e20922d6644336b8e1b5dcf99edccf82df6a60d2317ba598f967d690df3b8e",
+      "bytes": 9098,
+      "sha256": "ce819abaf80f333ca8a4d9bf461725580a954c3d8eb553f047ce9fbba088b142",
       "eol": "lf",
       "note": "one file approved and executed; the rest stay pending (exit 3)"
     },
@@ -317,7 +317,7 @@
       "exit": 3,
       "env_names": [],
       "bytes": 8833,
-      "sha256": "24605e70629104ae8b09443c1756c2a8a525688a988aca9633763ec6d016cad4",
+      "sha256": "ea9082b207c3c02023b811446b826c95ddca4c223cc051125ab1a27efd270774",
       "eol": "lf",
       "note": "one file approved and executed; the rest stay pending (exit 3)"
     },
@@ -381,8 +381,8 @@
       ],
       "exit": 0,
       "env_names": [],
-      "bytes": 8451,
-      "sha256": "93c4948ca4c824a4066bd0f57dacb45d429d2f6f239fe5bbd7b7799acfd0115b",
+      "bytes": 8450,
+      "sha256": "a71c8ecde065973b752240c44d5d9ca3fdb78b408e48b18efca79c3e5592452a",
       "eol": "lf"
     },
     "consent-5-approved.stdout.json": {
@@ -418,7 +418,7 @@
       "exit": 0,
       "env_names": [],
       "bytes": 8667,
-      "sha256": "58327c4a798eec765ac55e33621ad19bba632a80fabe00f5dd41c95ebf0d31fe",
+      "sha256": "c3e9e38099fb141bbb95da8292a3caf6728ddf45bf964c95d97dfa9a34843aea",
       "eol": "lf"
     },
     "consent-6-warm.progress.jsonl": {
@@ -449,8 +449,8 @@
       ],
       "exit": 0,
       "env_names": [],
-      "bytes": 8459,
-      "sha256": "60b9a4287659178230577749f9f1aae5acf83ab19b5b17d8711c34d446c2df2c",
+      "bytes": 8457,
+      "sha256": "14d594afe3957b8f0b5dc4cbaff1d6c4f7234fa975d27e1bda3e9df3f8155757",
       "eol": "lf",
       "note": "warm rerun without --yes: no approve_required, provider_calls 0"
     },
@@ -483,7 +483,7 @@
       "exit": 0,
       "env_names": [],
       "bytes": 8529,
-      "sha256": "b94e40f090e4226d1840f5e4d4b67e9c59cb2ae0b4c621f0a7e16cd60c4d90e2",
+      "sha256": "dc34831468585e4928eaba5c0dea9b26a658a0cd92405065489bd1862b3aadb4",
       "eol": "lf",
       "note": "warm rerun without --yes: no approve_required, provider_calls 0"
     },
@@ -631,8 +631,8 @@
       ],
       "exit": 2,
       "env_names": [],
-      "bytes": 5783,
-      "sha256": "7049093d07d3bb23c9c772e0ba509890256b101425f14037b50722a6127b4f6f",
+      "bytes": 5781,
+      "sha256": "e568a554be41d6047d5c803cba79a6688c56f563eb65c2057f153fa9352c3e28",
       "eol": "lf"
     },
     "run-corrupt.stdout.json": {
@@ -655,7 +655,7 @@
       "exit": 2,
       "env_names": [],
       "bytes": 3697,
-      "sha256": "3f52d0782d9eb90c64355d492b8019744707e79da8a628d05e50c56cc0e9af2d",
+      "sha256": "b60d5941355267582e1eb13622fdb126236c9922041c13a0665b44bbc82a4064",
       "eol": "lf"
     },
     "run-corrupt.triage-extra.stdout.json": {
@@ -664,7 +664,7 @@
       "transform": "t_triage_extra",
       "description": "unknown Core field added inside files[].triage",
       "bytes": 4104,
-      "sha256": "ff5f64bb2cc566b8a1c2bbeec4f75b36d2c64ba56ad07c78df57f3db8b63ebbf"
+      "sha256": "41c74a020df9cdfcd3d01eefebcb4087fd34cf261741f28dce0b646ebe5ec68d"
     },
     "run-mixed.progress.jsonl": {
       "kind": "recorded",
@@ -686,8 +686,8 @@
       ],
       "exit": 2,
       "env_names": [],
-      "bytes": 14053,
-      "sha256": "f3467bfc226af12773b68f0fcd5b9648061bb913d671c169cb52d420a09b8a77",
+      "bytes": 14052,
+      "sha256": "38c9a7daac859a794f74ae8db23ffb623c09b69a9986957d2ffc3164eaa7c55f",
       "eol": "lf",
       "note": "provider none; hidden file skipped; corrupt and empty PDFs; exit 2"
     },
@@ -712,7 +712,7 @@
       "exit": 2,
       "env_names": [],
       "bytes": 11911,
-      "sha256": "b3c3cfc073274e6ab202018c9c194e05ab4b1d6cfba1ae5c3f48c171d3046060",
+      "sha256": "80cf9ec3606d63bb00a7fb27e20df197f0a0be2aa6593da6dd4f0390b4747cae",
       "eol": "lf",
       "note": "provider none; hidden file skipped; corrupt and empty PDFs; exit 2"
     },
@@ -722,7 +722,7 @@
       "transform": "t_truncate_report",
       "description": "truncated run report",
       "bytes": 7146,
-      "sha256": "6e8e5697ff1399ea36ba3a8f247da2ca011f6059e855873f440ce44608b5dfb4"
+      "sha256": "a78d5be1cbb2dc2db10d008dc1f02f64f00491fd995a4d03c8cb4f8ed4de7df0"
     },
     "selftest.json": {
       "kind": "recorded",
@@ -766,7 +766,7 @@
       "transform": "version_variant:core-out-of-range",
       "description": "version response variant: core-out-of-range",
       "bytes": 449,
-      "sha256": "2c88a35615007ed8e939ec5799729d130d1b75c5957d4aba7a6e9126461f5f65"
+      "sha256": "5818c6848cb2d42b389a04ec4fede020c62d4adb3242f3b26c2513bb7ed04a53"
     },
     "version.core-unavailable.json": {
       "kind": "derived",
@@ -774,7 +774,7 @@
       "transform": "version_variant:core-unavailable",
       "description": "version response variant: core-unavailable",
       "bytes": 455,
-      "sha256": "7d8d079bba9352189c8772042112b8bca6ea6274179dd3c572a6338b403da464"
+      "sha256": "276bbf0cc321e5ad8c2843ee83c335f609a09637ef12ff6954d4b54771acb463"
     },
     "version.json": {
       "kind": "recorded",
@@ -789,7 +789,7 @@
       "exit": 0,
       "env_names": [],
       "bytes": 416,
-      "sha256": "a98752725a2d07487a6a8cd86453d8b51642b6b61f981e16ac52905db57e57a3",
+      "sha256": "fa6fd8791f97319a9bb70979524e96a12a73d72bfa831c488982db7512ba615f",
       "eol": "lf"
     },
     "version.missing-markitdown-gc.json": {
@@ -798,7 +798,7 @@
       "transform": "version_variant:missing-markitdown-gc",
       "description": "version response variant: missing-markitdown-gc",
       "bytes": 421,
-      "sha256": "d2ed74cbe66aa57cf632a22a5d8fbc1bce78d137a48c72c83f89ed21b3ca9ae6"
+      "sha256": "3fb4483502dd17bdac10ce478f1c2eddea0778f9c2abdc92da5c1b51aeca485a"
     },
     "version.missing-mdflow.json": {
       "kind": "derived",
@@ -806,7 +806,7 @@
       "transform": "version_variant:missing-mdflow",
       "description": "version response variant: missing-mdflow",
       "bytes": 429,
-      "sha256": "2e50d7ef07e9e75ca1cac299cc57127483721ffee00c05adff55d82fa069f626"
+      "sha256": "e283bd01cb06598db364762724cea0b28422a39a646c26688f6ec9ec7cc757d1"
     },
     "version.missing-pillow.json": {
       "kind": "derived",
@@ -814,7 +814,7 @@
       "transform": "version_variant:missing-pillow",
       "description": "version response variant: missing-pillow",
       "bytes": 428,
-      "sha256": "31a4bb2415cd3a303af1d02a4b2285d182d3e807da352a125d6ff8cce8edebbd"
+      "sha256": "e968b5960fffcffdda22bb8ddfc66864ec7dde9209fa8860c1477ac565de45da"
     },
     "version.missing-platform.json": {
       "kind": "derived",
@@ -822,7 +822,7 @@
       "transform": "version_variant:missing-platform",
       "description": "version response variant: missing-platform",
       "bytes": 397,
-      "sha256": "bb0b2c4c7be8e6334edbfdf796fba843a0452520ae6a7886b59ec1c2fbc8ef02"
+      "sha256": "c9430acad8764c02730182e402c62114fd5feda424be005390b81cba4243552f"
     },
     "version.missing-protocol.json": {
       "kind": "derived",
@@ -830,7 +830,7 @@
       "transform": "version_variant:missing-protocol",
       "description": "version response variant: missing-protocol",
       "bytes": 433,
-      "sha256": "34c92e533fac30a936546e7ea045e54ac3d1df84becaacf411119be4a81b90f7"
+      "sha256": "6efcd61dd60d40cd120f86318bdd9534a15ace806d23c73ab49ef7cb37d413c6"
     },
     "version.missing-pypdfium2.json": {
       "kind": "derived",
@@ -838,7 +838,7 @@
       "transform": "version_variant:missing-pypdfium2",
       "description": "version response variant: missing-pypdfium2",
       "bytes": 425,
-      "sha256": "847a81b17605c17d8f03d1595339cc66008acd8d53a1e9114ee5b9f3c4e343a5"
+      "sha256": "179823b749cb7c39f8ef4d4815393f19897e313c3f8c5cc999ec2b20b7582890"
     },
     "version.missing-python.json": {
       "kind": "derived",
@@ -846,7 +846,7 @@
       "transform": "version_variant:missing-python",
       "description": "version response variant: missing-python",
       "bytes": 427,
-      "sha256": "bf39fc8f2d483459a1d7bab405b47081a94e5899e5fac979a5f350e918bc9def"
+      "sha256": "6925474ab1b17de61d3b0572ab41dbffa675f3c2c5d016e073d8b61ce2708f4d"
     },
     "version.missing-triage_schema.json": {
       "kind": "derived",
@@ -854,7 +854,7 @@
       "transform": "version_variant:missing-triage_schema",
       "description": "version response variant: missing-triage_schema",
       "bytes": 428,
-      "sha256": "eb579578a5394136d5419984f8f478846a8244579d5dbcf75f3a4b24d3f4af26"
+      "sha256": "d8201c6ca1967a1f98aa86db6c7a3b7bf01c7ae20f56245d11802beac93f4315"
     },
     "version.protocol-1.json": {
       "kind": "derived",
@@ -862,7 +862,7 @@
       "transform": "version_variant:protocol-1",
       "description": "version response variant: protocol-1",
       "bytes": 450,
-      "sha256": "cad5ce1782e6900221762949bb921ef3d2e319a5989cf719762a1291e5d040d1"
+      "sha256": "e42353f424e2931582568ad62defc52f8002d78971bc91d65505eadbe13a0fe9"
     },
     "version.protocol-string.json": {
       "kind": "derived",
@@ -870,7 +870,7 @@
       "transform": "version_variant:protocol-string",
       "description": "version response variant: protocol-string",
       "bytes": 452,
-      "sha256": "bae3f34daeb4fe785cf6fa767cee636427308b4d5daf30d2d59e182ff3b10e8e"
+      "sha256": "88be7dd407384b6fd49da84afcad42b777cacab524e3b7de1e339adb199ec2c2"
     },
     "version.python-3.15.json": {
       "kind": "derived",
@@ -878,7 +878,7 @@
       "transform": "version_variant:python-3.15",
       "description": "version response variant: python-3.15",
       "bytes": 449,
-      "sha256": "8bf78944ac2041cd6745b7e0261481aacdb07a59fdf184dce02bc13833d7ac59"
+      "sha256": "19e78be5125f030ea7523c253cdf307f76d7b1165cddccd8c017fcf21ca4860f"
     },
     "version.schema-2.json": {
       "kind": "derived",
@@ -886,7 +886,7 @@
       "transform": "version_variant:schema-2",
       "description": "version response variant: schema-2",
       "bytes": 450,
-      "sha256": "b4a2c9cef351a745220df98a242be82f822a78dd6d5ccd1b8e1ee47c0dd5912f"
+      "sha256": "b3a04642b6b07cba36d810778c75e1d6515ad1cfa385effc0ab6f2ce501feefd"
     },
     "version.unknown-optional-field.json": {
       "kind": "derived",
@@ -894,7 +894,7 @@
       "transform": "version_variant:unknown-optional-field",
       "description": "version response variant: unknown-optional-field",
       "bytes": 498,
-      "sha256": "df09abc0f95c1171dffa4531be76939e34dd8d5c1df8844fbf9267b39d2386ad"
+      "sha256": "6a518fd0120aee3e689e128bcd8072bb50e5b1bbfd0582b6ed39c554f88c4849"
     },
     "version.wrong-pillow.json": {
       "kind": "derived",
@@ -902,7 +902,7 @@
       "transform": "version_variant:wrong-pillow",
       "description": "version response variant: wrong-pillow",
       "bytes": 450,
-      "sha256": "2a3e4b3814d12a43f572fc0b77d7a2de6b2e2a1d5e037ee96808757df8de9528"
+      "sha256": "ea285406e7cdc4612a25d7653651174acf95e292e5fb74673bccc6985f555030"
     },
     "version.wrong-renderer.json": {
       "kind": "derived",
@@ -910,7 +910,7 @@
       "transform": "version_variant:wrong-renderer",
       "description": "version response variant: wrong-renderer",
       "bytes": 449,
-      "sha256": "33c4fba193651f8ade3bdcab795312d0f83a43c0811da40d008eb65aa6054c9a"
+      "sha256": "f7ecf2ac3cb9643c41ebd34f65b5a9c76475a77e8a20e55fa907bd0540fdc52a"
     }
   }
 }

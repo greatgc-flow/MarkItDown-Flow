@@ -1,6 +1,6 @@
 # Core input to tools/build_engine.py reference compilation, not a full closure.
-# PyPI 2026-11-27: https://pypi.org/pypi/markitdown-gc/0.3.10/json
+# PyPI 2026-11-29: https://pypi.org/pypi/markitdown-gc/0.3.12/json
 # Wheel, then sdist; release installs still require --only-binary=:all:.
-markitdown-gc==0.3.10 \
-    --hash=sha256:73f6f585b4a9af5b909670456af2ab6d6a9d924fc22edda2f129a3432d5cdf7b \
-    --hash=sha256:c6ac4735c15b1a09a70e6b0c69c6c4dcf7d4b6c8bb099f360046940f3bddc5d4
+markitdown-gc==0.3.12 \
+    --hash=sha256:cd87188603c088992ef958bb4c4507b1876c238ad1eb9c3338439da7405b5052 \
+    --hash=sha256:42ceecb822079c87dd6e45033cf2607e394bb710645226ebacbff996e36328fd
