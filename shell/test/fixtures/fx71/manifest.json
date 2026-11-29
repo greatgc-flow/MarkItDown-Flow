@@ -29,7 +29,7 @@
   "engine_source": {
     "package": "mdflow",
     "files": 33,
-    "sha256": "122c3452c2fbad3fcfe7e52be6c3f8c2d5dab0b2ea0aac478d4c3d46115dc445",
+    "sha256": "f1118d36015299ded46e407f461215f0acbb2a27be6ee224b880885d670b6fdd",
     "scope": "mdflow/**/*.py, sorted relative names + LF-normalized bytes; path not recorded"
   },
   "placeholder": {
@@ -42,32 +42,32 @@
       "derived_from": "approve-required.progress.jsonl",
       "transform": "t_crlf",
       "description": "LF to CRLF",
-      "bytes": 35943,
-      "sha256": "bbf7df7e3ee7cfdac29ea36a5bdabf50a4e2172067f25810bddb341050a42676"
+      "bytes": 35947,
+      "sha256": "293ec7115fcde281b630dc3f1b6d84fd3abea7565ff53ca6df188bef7f78fe3c"
     },
     "approve-required.crlf.split.json": {
       "kind": "derived",
       "derived_from": "approve-required.progress.jsonl",
       "transform": "t_split_crlf",
       "description": "UTF-8 / CR|LF split chunks (CRLF)",
-      "bytes": 49026,
-      "sha256": "cc9f9493683726212a0b472e116a97ef1d0eb5c0348ba593a7b061c904c8ed54"
+      "bytes": 49030,
+      "sha256": "dbe39d23cf74c80a940574d6a7b8b865259e5183e42ed935d790c64c96ec2b5c"
     },
     "approve-required.line-65536.jsonl": {
       "kind": "derived",
       "derived_from": "approve-required.progress.jsonl",
       "transform": "t_line_exact_limit",
       "description": "one valid line of exactly 65536 bytes (allowed)",
-      "bytes": 101195,
-      "sha256": "20f1c8ef3d4005cb84aad984c134634675afe2b100235bc223e92c16274d1606"
+      "bytes": 101199,
+      "sha256": "57e40567447a8c20de56a1e90aa62c3d4f85ac9377b29c33d65c5af4ea54f019"
     },
     "approve-required.line-65537.jsonl": {
       "kind": "derived",
       "derived_from": "approve-required.progress.jsonl",
       "transform": "t_line_over_limit",
       "description": "one line of 65537 bytes (over the limit)",
-      "bytes": 101196,
-      "sha256": "b069b558d90e05466b04a9cef112d51a494e2abc58111f75a3e3a9177b879060"
+      "bytes": 101200,
+      "sha256": "0df73c0e2e6634924e818cd7461d949f9a7357180c886f3939b41d2e702a872f"
     },
     "approve-required.progress.jsonl": {
       "kind": "recorded",
@@ -95,8 +95,8 @@
       "env_names": [
         "MDFLOW_API_KEY"
       ],
-      "bytes": 35658,
-      "sha256": "6ae3346dc60851dcf2a3bd2a010898212f586540f8fe893d66aafa6649356a61",
+      "bytes": 35662,
+      "sha256": "0eb32ec0ce63cd9b44390d8e1d0cf3980aea4696355c9005fb9f875e43752773",
       "eol": "lf",
       "note": "no --yes: one approve_required summary event per file needing consent; exit 3"
     },
@@ -105,8 +105,8 @@
       "derived_from": "approve-required.progress.jsonl",
       "transform": "t_split",
       "description": "UTF-8 / line-break split chunks (LF)",
-      "bytes": 48580,
-      "sha256": "f3488e1bf99aa3dc9e76b628d3d7b69188cf6194f08a522ef936661eb4379530"
+      "bytes": 48584,
+      "sha256": "129f549f466d63bb79716dcfee7ac5571c1786bda6f86c291561d21bdf0376ee"
     },
     "approve-required.stdout.json": {
       "kind": "recorded",
@@ -135,7 +135,7 @@
         "MDFLOW_API_KEY"
       ],
       "bytes": 109849,
-      "sha256": "a1653aa6f83bf1c22e94752f478860c9bec69ac2daee6bc2e17a825d5d3394b7",
+      "sha256": "d3c1dafdf2562814638d7e0b23760a4d5575c49656fae58a399e5c3af0f004a8",
       "eol": "lf",
       "note": "no --yes: one approve_required summary event per file needing consent; exit 3"
     },
@@ -144,8 +144,8 @@
       "derived_from": "approve-required.progress.jsonl",
       "transform": "t_unknown_events",
       "description": "unknown ev values + additive field inserted",
-      "bytes": 44802,
-      "sha256": "0a115f45ba6d3c059f5db386a5fad422ecd50ff9d8cf7d236bc97e9b94d60a9f"
+      "bytes": 44806,
+      "sha256": "e1d50f6b8f6e281f63a1dd52e2990d2b9ec84816ed356e1854d6969f54782837"
     },
     "approve-required.unterminated-70000.jsonl": {
       "kind": "derived",
@@ -153,7 +153,7 @@
       "transform": "t_unterminated_oversize",
       "description": "70000-byte unterminated tail line",
       "bytes": 70196,
-      "sha256": "bf28d118c3f0f65d1ef34445b3780a08474ecb97a05f5f8b74810512b61cb684"
+      "sha256": "10c0fd9d5bddebe3d6f1ecedd9999f50f2c7c8edc8ea578bba97d49f76e20659"
     },
     "consent-1-plan.stdout.json": {
       "kind": "recorded",
@@ -211,8 +211,8 @@
       ],
       "exit": 3,
       "env_names": [],
-      "bytes": 9438,
-      "sha256": "16e2e9e8c719f88ac08e32770a882f326541442e3a9677195a7435ea1d4c3167",
+      "bytes": 9440,
+      "sha256": "d79066e06692ec9a6680101f48966fb8c629be8637a6182e2942f6f007a74c14",
       "eol": "lf"
     },
     "consent-2-pending.stdout.json": {
@@ -244,7 +244,7 @@
       "exit": 3,
       "env_names": [],
       "bytes": 8779,
-      "sha256": "31c6982fcd7be1ac7db94dd3377a274df9e0b9b7cc98accefe8e19a59645109b",
+      "sha256": "eda5b81cf12e056def70b8886c7982dc6e9c58048ce1c580f6ee3e8436b5588b",
       "eol": "lf"
     },
     "consent-3-partial.progress.jsonl": {
@@ -279,8 +279,8 @@
       ],
       "exit": 3,
       "env_names": [],
-      "bytes": 9099,
-      "sha256": "7fe9508f54d18702bbe8ea1939999b20c111e4ed238df2c3394b66ac06fe6294",
+      "bytes": 9100,
+      "sha256": "39e20922d6644336b8e1b5dcf99edccf82df6a60d2317ba598f967d690df3b8e",
       "eol": "lf",
       "note": "one file approved and executed; the rest stay pending (exit 3)"
     },
@@ -317,7 +317,7 @@
       "exit": 3,
       "env_names": [],
       "bytes": 8833,
-      "sha256": "8ef21977726866aa13d1a56ad21e5e6c3171830d5ae28aa8d00bc15e18b0ba23",
+      "sha256": "24605e70629104ae8b09443c1756c2a8a525688a988aca9633763ec6d016cad4",
       "eol": "lf",
       "note": "one file approved and executed; the rest stay pending (exit 3)"
     },
@@ -381,8 +381,8 @@
       ],
       "exit": 0,
       "env_names": [],
-      "bytes": 8449,
-      "sha256": "15f45c01a1219c98d8440958a22728ef92313ee93acfd83ac5dec10ce0942872",
+      "bytes": 8451,
+      "sha256": "93c4948ca4c824a4066bd0f57dacb45d429d2f6f239fe5bbd7b7799acfd0115b",
       "eol": "lf"
     },
     "consent-5-approved.stdout.json": {
@@ -418,7 +418,7 @@
       "exit": 0,
       "env_names": [],
       "bytes": 8667,
-      "sha256": "b01d44c7157cf2383c6022017019797492556c9ca701cbd61ac3e88e91d4b267",
+      "sha256": "58327c4a798eec765ac55e33621ad19bba632a80fabe00f5dd41c95ebf0d31fe",
       "eol": "lf"
     },
     "consent-6-warm.progress.jsonl": {
@@ -449,8 +449,8 @@
       ],
       "exit": 0,
       "env_names": [],
-      "bytes": 8456,
-      "sha256": "4bd36af56e09d361d73993cd15b9112fe62ca4d2453cd6e99a6edff410bbb8b8",
+      "bytes": 8459,
+      "sha256": "60b9a4287659178230577749f9f1aae5acf83ab19b5b17d8711c34d446c2df2c",
       "eol": "lf",
       "note": "warm rerun without --yes: no approve_required, provider_calls 0"
     },
@@ -483,7 +483,7 @@
       "exit": 0,
       "env_names": [],
       "bytes": 8529,
-      "sha256": "f3fe37b7c6181dfaf64e13c3f943968ede9890edaf8b737b1c23a13fc3a5ed9d",
+      "sha256": "b94e40f090e4226d1840f5e4d4b67e9c59cb2ae0b4c621f0a7e16cd60c4d90e2",
       "eol": "lf",
       "note": "warm rerun without --yes: no approve_required, provider_calls 0"
     },
@@ -631,8 +631,8 @@
       ],
       "exit": 2,
       "env_names": [],
-      "bytes": 5781,
-      "sha256": "69c13700e7359933f424c87895d6eedf123e7a42c6bf68f19c78c2384496375a",
+      "bytes": 5783,
+      "sha256": "7049093d07d3bb23c9c772e0ba509890256b101425f14037b50722a6127b4f6f",
       "eol": "lf"
     },
     "run-corrupt.stdout.json": {
@@ -655,7 +655,7 @@
       "exit": 2,
       "env_names": [],
       "bytes": 3697,
-      "sha256": "3aee66def3d1bbf3ea453f4ed93169a253ee4613bf6f9ae4c0c5fd7dd1d150a5",
+      "sha256": "3f52d0782d9eb90c64355d492b8019744707e79da8a628d05e50c56cc0e9af2d",
       "eol": "lf"
     },
     "run-corrupt.triage-extra.stdout.json": {
@@ -664,7 +664,7 @@
       "transform": "t_triage_extra",
       "description": "unknown Core field added inside files[].triage",
       "bytes": 4104,
-      "sha256": "99fef877ebbbc7f360d6a07a50ac865202ef4dabddd0684cb4c3ed96ae618243"
+      "sha256": "ff5f64bb2cc566b8a1c2bbeec4f75b36d2c64ba56ad07c78df57f3db8b63ebbf"
     },
     "run-mixed.progress.jsonl": {
       "kind": "recorded",
@@ -686,8 +686,8 @@
       ],
       "exit": 2,
       "env_names": [],
-      "bytes": 14049,
-      "sha256": "cf6bb5602ec4b127e008444b992608d45fbacf8d9c39e4e57536eaec86b0834c",
+      "bytes": 14053,
+      "sha256": "f3467bfc226af12773b68f0fcd5b9648061bb913d671c169cb52d420a09b8a77",
       "eol": "lf",
       "note": "provider none; hidden file skipped; corrupt and empty PDFs; exit 2"
     },
@@ -712,7 +712,7 @@
       "exit": 2,
       "env_names": [],
       "bytes": 11911,
-      "sha256": "b12e855d6ddd1dc0d6d8314025412d77710a57be1666095e6a5885c81c24f0bc",
+      "sha256": "b3c3cfc073274e6ab202018c9c194e05ab4b1d6cfba1ae5c3f48c171d3046060",
       "eol": "lf",
       "note": "provider none; hidden file skipped; corrupt and empty PDFs; exit 2"
     },
@@ -722,7 +722,7 @@
       "transform": "t_truncate_report",
       "description": "truncated run report",
       "bytes": 7146,
-      "sha256": "c072acf050642b0d5917306109f68dcae35fe57926655866849959987f9e0f8b"
+      "sha256": "6e8e5697ff1399ea36ba3a8f247da2ca011f6059e855873f440ce44608b5dfb4"
     },
     "selftest.json": {
       "kind": "recorded",

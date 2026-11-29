@@ -238,6 +238,7 @@ def run(paths, *, mode, out, emit, expected=None, exclude=(), member=None):
                     items = [(m["sniff"], m["data"], m["chain"]) for m in expanded["members"]
                              if m["sniff"]["route"] != "CONTAINER" or barrier(m["sniff"])]
                     emit(dict(kind="container", path=sn["path"], members=len(items)))
+            archive_member_count = len(items) if any(chain for _, _, chain in items) else 0
             if member:
                 selected = [(s, d, c) for s, d, c in items if s["path"] == sn["path"] + "/" + member]
                 if len(selected) != 1:
@@ -255,11 +256,14 @@ def run(paths, *, mode, out, emit, expected=None, exclude=(), member=None):
                 try:
                     row = process(payload, item, mode, out, relative, path, original_hash, expected)
                 except OSError:
-                    row = dict(kind="file", reason="read_failed", outcome="failed",
-                               source=dict(path=str(path), relativePath=item["path"], sha256=item["sha256"]))
+                    row = dict(kind="file", reason="read_failed", outcome="failed", mode=mode,
+                               source=dict(path=str(path), relativePath=item["path"], sha256=item["sha256"],
+                                           originalSha256=original_hash, root=item["root"], format=item["format"]))
                 row["source"]["originalRelative"] = sn["path"]
                 row["source"]["organizationPath"] = (Path(alias) / sn["path"]).as_posix()
                 row["source"]["archiveChain"] = chain
+                if chain:
+                    row["source"]["archiveMemberCount"] = archive_member_count
                 row["source"]["member"] = (item["path"][len(sn["path"]) + 1:]
                                            if item["path"] != sn["path"] else None)
                 counts[row["outcome"]] += 1

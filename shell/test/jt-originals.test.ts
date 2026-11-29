@@ -5,9 +5,12 @@ import { asFake, createApp } from './__mocks__/obsidian';
 const R = req('REQ-SHL-11');
 
 it(R('JT-11 organizing selected originals requires preview and reuses the exact plan on Apply'), async () => {
-  const organize = jest.fn().mockResolvedValue({
+  const organize = jest.fn().mockResolvedValueOnce({
     status: 'preview', plan: 'test-plan',
     rows: [{relative: 'input/scan.pdf', target: '/output/input/scan.pdf', operation: 'copy', status: 'ready'}],
+  }).mockResolvedValueOnce({
+    status: 'applied', journal: '/journal/transfer.jsonl',
+    rows: [{relative: 'input/scan.pdf', target: '/output/input/scan.pdf', operation: 'copy', status: 'copied'}],
   });
   const modal = new OriginalsModal(createApp(), 'en', 1, organize);
   modal.open();
@@ -21,12 +24,16 @@ it(R('JT-11 organizing selected originals requires preview and reuses the exact 
   expect(content.textContent).toContain('/output/input/scan.pdf');
   button('Apply this plan').click();
   expect(organize).toHaveBeenLastCalledWith('copy-ocr', '', true, 'test-plan');
+  expect(button('Preview').disabled).toBe(true);
+  await Promise.resolve();
+  expect(button('Preview').disabled).toBe(false);
+  expect(content.textContent).toContain('/journal/transfer.jsonl');
 });
 
 it.each([
   ['en', 'Preview', 'including rows hidden by filters', 'Attempted destination'],
   ['ko', '미리보기', '필터로 숨긴 행까지', '이동 시도 목적지'],
-] as const)('describes whole-job scope and a reverted move destination in %s', async (locale, preview, scope, pathLabel) => {
+] as const)(R('JT-11 describes whole-job scope and a reverted move destination in %s'), async (locale, preview, scope, pathLabel) => {
   const target = '/output/문서.pdf';
   const organize = jest.fn().mockResolvedValue({
     status: 'applied',

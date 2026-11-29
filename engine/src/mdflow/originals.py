@@ -12,16 +12,26 @@ def candidates(rows, mode):
     groups = defaultdict(list)
     for row in rows:
         source = row.get("source", {})
-        if row.get("mode") == "run" and source.get("organizationPath") and source.get("originalSha256"):
+        if source.get("path"):
             groups[source["path"]].append(row)
     for group in groups.values():
-        source = group[0]["source"]
-        if any(row["source"]["originalSha256"] != source["originalSha256"] for row in group):
+        eligible = [row for row in group if row.get("mode") == "run"
+                    and row["source"].get("organizationPath") and row["source"].get("originalSha256")]
+        if not eligible:
             continue
-        picked = [row for row in group if row.get("selected", True)]
+        source = eligible[0]["source"]
+        if any(row["source"]["originalSha256"] != source["originalSha256"] for row in eligible):
+            continue
+        picked = [row for row in eligible if row.get("selected", True)]
         item = dict(source=source["path"], relative=source["organizationPath"], sha256=source["originalSha256"])
         archive_rows = any(row["source"].get("archiveChain") for row in group)
         if mode == "move-complete":
+            if archive_rows:
+                chains = {tuple(row["source"].get("archiveChain") or ()) for row in group}
+                if () in chains or len(chains) != len(group) or any(
+                    row["source"].get("archiveMemberCount") != len(group) for row in group
+                ):
+                    continue
             if len(picked) == len(group) and all(
                 row["outcome"] == "complete" and row.get("output") and row.get("outputSha256")
                 for row in group
@@ -31,7 +41,7 @@ def candidates(rows, mode):
                 ])
             continue
         if not archive_rows:
-            row = group[0]
+            row = eligible[0]
             if picked and ((mode == "move-pending" and row["outcome"] in {"excluded", "failed"})
                            or (row["outcome"] == "excluded" and row["reason"] == "ocr_required")):
                 yield item
