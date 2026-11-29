@@ -1,6 +1,7 @@
 import { App, Modal, Notice, Setting } from 'obsidian';
 import type { FileRow, Mode, StrictResult } from '../process/strict';
 import type { UiLocale } from '../pure/i18n';
+import { OriginalsModal, type OrganizeOriginals } from './originals-modal';
 
 const resultLabels: Record<string, [string, string]> = {
   complete:['Complete','완료'], excluded:['Excluded','제외'], eligible:['Eligible','변환 가능'],
@@ -25,6 +26,8 @@ function describe(value: string, locale: UiLocale): string {
 
 type Actions = {
   retry(): Promise<void>;
+  openOutput?(row: FileRow): Promise<void>;
+  organize?(selection: ReadonlySet<FileRow>): OrganizeOriginals;
   open(row: FileRow): Promise<void>;
   run(row: FileRow, mode: Mode): Promise<void>;
   copy(row: FileRow): Promise<string>;
@@ -138,6 +141,11 @@ export class StrictResultsModal extends Modal {
     controls.addButton(b => b.setButtonText('‹').setTooltip(this.t('Previous page','이전 페이지')).setDisabled(!this.page).onClick(() => {this.page--;this.render();}));
     controls.addButton(b => b.setButtonText('›').setTooltip(this.t('Next page','다음 페이지')).setDisabled(start+25 >= rows.length).onClick(() => {this.page++;this.render();}));
     const selected = [...this.selected];
+    const organize = this.actions.organize;
+    if (organize) {
+      new Setting(el).addButton(b => b.setButtonText(this.t('Organize originals','원본 정리')).onClick(() =>
+        new OriginalsModal(this.app, this.locale, selected.length, organize(new Set(selected))).open()));
+    }
     new Setting(el).setName(this.t('Include full local paths in CSV','CSV에 로컬 전체 경로 포함'))
       .addToggle(toggle => toggle.setValue(this.includeLocalPaths).onChange(value => { this.includeLocalPaths = value; }));
     const batch = new Setting(el).setClass('mdflow-strict-actions')
@@ -167,6 +175,10 @@ export class StrictResultsModal extends Modal {
         this.render();
       }));
       item.addButton(b => b.setButtonText(this.t('Show original','원본 위치')).onClick(() => this.perform(() => this.actions.open(row))));
+      if (row.output && this.actions.openOutput) {
+        item.addButton(b => b.setButtonText(this.t('Show Markdown','Markdown 위치'))
+          .onClick(() => this.perform(() => this.actions.openOutput!(row))));
+      }
       if (row.source.format === 'pdf') {
         item.addButton(b => b.setButtonText(this.t('Inspect','구성 분석')).onClick(() => this.perform(() => this.actions.run(row,'preview'))));
         if (row.reason === 'ocr_required') item.addButton(b => b.setButtonText(this.t('Extract existing text','텍스트만 추출')).onClick(() => this.perform(() => this.actions.run(row,'extract-text'))));

@@ -201,10 +201,12 @@ def process(data, sniff, mode, base, relative, original, original_hash, expected
             return row
         dest = Path("Partial" if partial else "Complete") / relative
         dest = dest.with_name(dest.name + (".text-only.md" if partial else ".md"))
-        status, output = publish(base, dest, (body.rstrip("\r\n") + "\n").encode("utf-8"))
+        payload = (body.rstrip("\r\n") + "\n").encode("utf-8")
+        status, output = publish(base, dest, payload)
         row["action"] = status
         if output:
             row["output"] = output
+            row["outputSha256"] = hashlib.sha256(payload).hexdigest()
         elif not partial:
             row.update(outcome="failed", reason=status)
     return row
@@ -226,22 +228,22 @@ def run(paths, *, mode, out, emit, expected=None, exclude=(), member=None):
         original_hash = sn["sha256"]
         try:
             data = b"" if barrier(sn) else orchestrate._source_bytes(path, sn, LIMIT)
-            items = [(sn, data)]
+            items = [(sn, data, ())]
             if sn["route"] == "CONTAINER" and not barrier(sn):
                 expanded = sniff_io.expand_container(data, logical=sn["path"], root=sn["root"])
                 if expanded["issues"] or not expanded["members"]:
                     sn["issues"] += expanded["issues"]
-                    items = [(dict(sn, route="UNSUPPORTED"), b"")]
+                    items = [(dict(sn, route="UNSUPPORTED"), b"", ())]
                 else:
-                    items = [(m["sniff"], m["data"]) for m in expanded["members"]
+                    items = [(m["sniff"], m["data"], m["chain"]) for m in expanded["members"]
                              if m["sniff"]["route"] != "CONTAINER" or barrier(m["sniff"])]
                     emit(dict(kind="container", path=sn["path"], members=len(items)))
             if member:
-                selected = [(s, d) for s, d in items if s["path"] == sn["path"] + "/" + member]
+                selected = [(s, d, c) for s, d, c in items if s["path"] == sn["path"] + "/" + member]
                 if len(selected) != 1:
                     raise OSError("Selected member disappeared")
                 items = selected
-            for item, payload in items:
+            for item, payload, chain in items:
                 root = Path(paths[entry["root"]]).absolute()
                 folder = root if root.is_dir() else root.parent
                 alias = (folder.name or "root") + "-" + hashlib.sha256(os.fsencode(str(folder))).hexdigest()[:12]
@@ -256,6 +258,8 @@ def run(paths, *, mode, out, emit, expected=None, exclude=(), member=None):
                     row = dict(kind="file", reason="read_failed", outcome="failed",
                                source=dict(path=str(path), relativePath=item["path"], sha256=item["sha256"]))
                 row["source"]["originalRelative"] = sn["path"]
+                row["source"]["organizationPath"] = (Path(alias) / sn["path"]).as_posix()
+                row["source"]["archiveChain"] = chain
                 row["source"]["member"] = (item["path"][len(sn["path"]) + 1:]
                                            if item["path"] != sn["path"] else None)
                 counts[row["outcome"]] += 1

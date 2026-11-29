@@ -428,3 +428,7 @@
   font-size: var(--font-ui-smaller);
   word-break: break-all;
 }
+
+.mdflow-original-transfer .setting-item-description {
+  overflow-wrap: anywhere;
+}
