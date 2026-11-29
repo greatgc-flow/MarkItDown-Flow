@@ -101,6 +101,13 @@ def _parser() -> argparse.ArgumentParser:
             cmd.add_argument("--relative")
         else:
             cmd.add_argument("--field", choices=PHOTO_FIELDS, action="append", required=True)
+    from .originals import MODES
+    cmd = commands.add_parser("organize-originals", description="Preview or apply local original-file transfers.")
+    cmd.add_argument("mode", choices=MODES)
+    cmd.add_argument("--input-list", type=Path, required=True)
+    cmd.add_argument("--destination", type=Path, required=True)
+    cmd.add_argument("--apply")
+    cmd.add_argument("--journal-dir", type=Path)
     cmd = commands.add_parser("classify")
     cmd.add_argument("path", type=Path)
     cmd.add_argument('--preconvert-legacy', action='store_true')
@@ -335,6 +342,9 @@ def main(argv: list[str] | None = None) -> int:
             _check_core()
         except RuntimeError as exc:
             return _error("E_CORE_VERSION", str(exc))
+        if args.command_name == "organize-originals":
+            from .originals import action
+            return action(args, _print)
         if args.command_name in {"handoff-copy", "photo-info"}:
             from .source_actions import action
             value = action(args)

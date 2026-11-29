@@ -13,7 +13,7 @@ import { NodeSpawner } from './node-spawner';
 import type { FileSystemOps, Spawner } from './types';
 
 /** Create a private, short-lived UTF-8 manifest for selections that exceed the OS argv budget. */
-export async function withInputList<T>(inputs: readonly string[], run: (args: string[]) => Promise<T>): Promise<T> {
+export async function withInputList<T>(inputs: readonly unknown[], run: (args: string[]) => Promise<T>): Promise<T> {
   const fs = require('node:fs/promises') as typeof import('node:fs/promises');
   const path = require('node:path') as typeof import('node:path');
   const os = require('node:os') as typeof import('node:os');

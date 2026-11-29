@@ -8,7 +8,7 @@ import * as obsidianApi from 'obsidian';
 import { FileSystemAdapter, Notice, Platform, Plugin } from 'obsidian';
 import { clearHistory, insertHistory, type HistoryEntry } from './pure/history';
 import { formatMessage, resolveLocale, type UiLocale } from './pure/i18n';
-import { joinPath } from './pure/paths';
+import { comparablePath, isAbsolutePath, joinPath } from './pure/paths';
 import { persistMigration, type SettingsStore } from './pure/persist';
 import { defaultSettings, formatMigrationNotice, type SettingsV2 } from './pure/settings';
 import type { PickOutcome } from './process/dom-picker';
@@ -17,6 +17,7 @@ import { engineWorkingDirectory } from './process/launcher';
 import { LOG_DIR_NAME, RotatingLog } from './process/log';
 import { loadNodeApis, type NodeApis } from './process/node-apis';
 import { systemClock } from './process/node-spawner';
+import { runOriginals } from './process/originals';
 import { runSelftest } from './process/selftest';
 import { DirectorySpoolFs } from './process/spool-fs';
 import { isTransientGate, probeVersion, RELEASE_LOCK, type VersionGate } from './process/version-gate';
@@ -353,6 +354,30 @@ export default class MarkItDownFlowPlugin extends Plugin {
         if (!apis.revealFile) throw Error('File manager unavailable');
         await apis.revealFile(row.source.path);
       },
+      openOutput: async row => {
+        if (!apis.revealFile || !row.output) throw Error('Markdown unavailable');
+        await apis.revealFile(row.output);
+      },
+      organize: action.mode === 'run' && result.status !== 'interrupted' &&
+        result.rows.some(row => row.source.organizationPath) ? selection => async (mode, target, selectedOnly, token) => {
+          const destination = target || joinPath(apis.platform, snapshot.outDir,
+            mode === 'move-complete' ? 'Completed-Originals' : mode === 'move-pending' ? 'Pending-Originals' : 'External-OCR');
+          if (!isAbsolutePath(destination)) throw Error('Enter an absolute destination');
+          const normalized = comparablePath(apis.platform, destination);
+          const inside = (path: string) => {
+            const root = comparablePath(apis.platform, path);
+            return normalized === root || normalized.startsWith(root + '/');
+          };
+          if (!inside(snapshot.outDir)) {
+            const candidates = snapshot.inputs.filter(inside);
+            if ((await Promise.all(candidates.map(path => apis.fs.isDirectory(path)))).some(Boolean)) {
+              throw Error('Choose a folder outside the input or under the job output');
+            }
+          }
+          return runOriginals(apis.spawner, snapshot, process.env, this.actionController.signal,
+            result.rows.map(row => ({...row, selected: !selectedOnly || selection.has(row)})), mode, destination,
+            joinPath(apis.platform, apis.homeDir(), '.mdflow', 'original-transfers'), token);
+        } : undefined,
       clipboard: text => apis.writeClipboard(text),
       retry: async () => {
         await this.coord?.submit({kind:'files', paths:snapshot.inputs, action}, 'command');

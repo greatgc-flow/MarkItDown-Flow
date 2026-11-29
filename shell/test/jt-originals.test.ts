@@ -1,0 +1,24 @@
+import { OriginalsModal } from '../src/ui/originals-modal';
+import { req } from './req';
+import { asFake, createApp } from './__mocks__/obsidian';
+
+const R = req('REQ-SHL-11');
+
+it(R('JT-11 organizing selected originals requires preview and reuses the exact plan on Apply'), async () => {
+  const organize = jest.fn().mockResolvedValue({
+    status: 'preview', plan: 'test-plan',
+    rows: [{relative: 'input/scan.pdf', target: '/output/input/scan.pdf', operation: 'copy', status: 'ready'}],
+  });
+  const modal = new OriginalsModal(createApp(), 'en', 1, organize);
+  modal.open();
+  const content = asFake(modal.contentEl);
+  const button = (label: string) => content.findAll(el => el.tagName === 'button' && el.textContent === label)[0];
+  expect(button('Apply this plan')).toBeUndefined();
+  expect(organize).not.toHaveBeenCalled();
+  button('Preview').click();
+  await Promise.resolve();
+  expect(organize).toHaveBeenCalledWith('copy-ocr', '', true, undefined);
+  expect(content.textContent).toContain('/output/input/scan.pdf');
+  button('Apply this plan').click();
+  expect(organize).toHaveBeenLastCalledWith('copy-ocr', '', true, 'test-plan');
+});

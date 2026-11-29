@@ -15,6 +15,7 @@ Use an isolated Python environment and the matching desktop plugin bundle. The 2
 | Save partial text | Choose **Extract existing text** for a mixed PDF | Creates a separate `Partial/*.text-only.md` with page locations and omission markers. The source remains excluded. |
 | Hand off to another tool | Filter results by **External OCR needed** | Reveal the original, select individual rows or all filtered results, copy their relative paths as CSV, or make byte-identical copies under `External-OCR/`. |
 | Copy photo information | Select a standalone JPG/JPEG/PNG and choose **Photo information** | If ExifTool is available, copy selected fields. GPS, author and device identifiers require explicit selection. |
+| Organize originals | Open **Organize originals** in completed conversion results, choose a scope and destination, then preview and apply | Copy OCR originals, move OCR originals, move completed originals, or move unresolved originals. The relative folder structure is preserved. |
 | Retry or inspect a conflict | Review the per-file result and rerun after correcting the cause | Identical output can be reused. A note with different bytes is preserved and reported as a conflict. |
 
 ## Command-line usage
@@ -31,6 +32,12 @@ mdflow selftest
 The input list is a UTF-8 JSON array of absolute paths. The output stream uses JSON Lines with a header, file results and a footer. Exit 0 includes expected exclusions, 1 indicates invalid usage or an incompatible runtime, and 2 indicates an operational failure. An interrupted stream without a footer has incomplete results.
 
 For a selected source, use `handoff-copy` or `photo-info` with its path, `--sha256` and `--original-sha256` from the file record. Add `--member` for an archive member. A changed digest blocks the action. Metadata requires one or more explicit `--field` choices.
+
+### Original-file transfers
+
+The results panel can reveal both the original and the generated Markdown. To transfer only reviewed originals, select the relevant completed rows before opening **Organize originals** and leave **Only selected results** enabled. The transfer verifies the Markdown recorded by that conversion and the original bytes again before moving the source. A mixed PDF remains in the OCR queue even after a text-only export. Members that require OCR are copied out of a ZIP, while a ZIP with complete notes for every member can move as a single original.
+
+Keeping the destination blank uses `Completed-Originals`, `External-OCR`, or `Pending-Originals` below the configured output folder. An explicit destination uses an absolute local path. Preview shows the action and exact target for each file and writes no files. Apply requires the same selection and plan. The resulting local journal includes paths and individual outcomes. On reopened jobs created before original-file transfers were added, run a new conversion to capture the required digests. Use a `markitdown-gc` build with `source_organization` in the engine environment for this action.
 
 ## Network services and purpose
 

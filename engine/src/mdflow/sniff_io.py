@@ -74,6 +74,7 @@ class Discovery(TypedDict):
 class Member(TypedDict):
     logical: str
     member: str
+    chain: tuple[str, ...]
     depth: int
     data: bytes
     sniff: SniffResult
@@ -646,7 +647,7 @@ class _Expansion:
             logical, self.root, declared, "", ext, b"", fmt, route or ext_route,
             list(reasons) if reasons is not None else ext_reasons, issues)
 
-    def expand(self, fp: BinaryIO, prefix: str, depth: int) -> bool:
+    def expand(self, fp: BinaryIO, prefix: str, depth: int, chain: tuple[str, ...] = ()) -> bool:
         """Append members of one archive; False when a container-level bound was exceeded."""
         if depth > self.zip_depth:
             self.issues.append(_issue('E_ZIP_DEPTH', 'Archive exceeds the depth bound'))
@@ -700,7 +701,9 @@ class _Expansion:
                     sniffed = self.sniff_bytes(data, logical, ext)
             if duplicate or _unsafe_name(name):
                 sniffed["issues"].append(_issue("E_ZIP_PATH", "member name is unsafe or duplicates an earlier member"))
-            self.members.append({"logical": logical, "member": name, "depth": depth, "data": data, "sniff": sniffed})
+            member_chain = (*chain, name)
+            self.members.append({"logical": logical, "member": name, "chain": member_chain,
+                                 "depth": depth, "data": data, "sniff": sniffed})
             blocking = {"E_CORRUPT", "E_TOO_LARGE", "E_ZIP_ENTRIES", "E_ZIP_TOTAL", "E_ZIP_BOMB", "E_ZIP_PATH", "E_ENCRYPTED"}
             package_bounds = [i for i in sniffed['issues'] if i['code'] in {'E_ZIP_ENTRIES', 'E_ZIP_TOTAL', 'E_ZIP_BOMB'}]
             if sniffed['format'] in _ZIP_FAMILY_NATIVE | _ZIP_FAMILY_LEGACY and package_bounds:
@@ -720,7 +723,7 @@ class _Expansion:
             if sniffed["route"] == "CONTAINER" and not any(i["code"] in blocking for i in sniffed["issues"]):
                 if depth + 1 > self.zip_depth:
                     sniffed["issues"].append(_issue("E_ZIP_DEPTH", f"nested archive exceeds depth {self.zip_depth}"))
-                elif not self.expand(io.BytesIO(data), logical, depth + 1):
+                elif not self.expand(io.BytesIO(data), logical, depth + 1, member_chain):
                     return False
         return True
 
