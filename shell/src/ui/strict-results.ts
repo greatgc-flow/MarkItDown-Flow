@@ -196,7 +196,7 @@ export class StrictResultsModal extends Modal {
         for (const p of f.pages) roles[p.role] = (roles[p.role] ?? 0) + 1;
         el.createEl('p',{text:this.t('Pages inspected ','검사한 페이지 ') + f.inspected_pages + '/' + f.total_pages + ' · ' +
           Object.entries(roles).map(([k,v]) => label(k) + ' ' + v).join(' · ')});
-        el.createEl('p',{text:this.t('Measured area ','면적을 측정한 페이지 ') + f.measured_pages + '/' + f.total_pages + ' · ' +
+        el.createEl('p',{text:this.t('Pages measured ','면적을 측정한 페이지 ') + f.measured_pages + '/' + f.total_pages + ' · ' +
           (f.area_percent ? Object.entries(f.area_percent).map(([k,v]) => label(k) + ' ≈' + v + '%').join(' · ') : this.t('Unavailable','측정 불가'))});
       }
     }

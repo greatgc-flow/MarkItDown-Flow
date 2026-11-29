@@ -291,6 +291,8 @@ Cell = primary `S<stage>:FM<n>` (section 5).
 | T-CLI-11 | REQ-CLS-05, REQ-RPT-01 | Strict entry points reject provider flags; all-scan partial exports produce no file. |
 | T-CLI-12 | REQ-CLS-05, REQ-WRT-01 | A ZIP enters a completed-original transfer only when all member notes are complete and selected. |
 | T-CLI-13 | REQ-CLS-05, REQ-RPT-01 | Confirmed OCR transfer selects only the relevant archive members and carries their nested paths. |
+| T-CLI-14 | REQ-CLS-05, REQ-WRT-01 | Missing, failed or duplicate ZIP members and incomplete inventory prevent a whole-archive move. |
+| T-CLI-15 | REQ-CLS-05, REQ-WRT-01 | A per-member read failure and a single-member conversion retain the full archive inventory for transfer review. |
 | T-CLI-05 | REQ-RPT-01, REQ-GEN-09 (real subprocess `python -m mdflow`) | FX-03 | S13:FM0 |
 
 (REQ-SEC-05 -> T-WRT-01; REQ-SEC-07 -> T-TRX-04, per SPEC 11 aliases.)

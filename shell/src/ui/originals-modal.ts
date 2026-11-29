@@ -11,7 +11,7 @@ const statusLabels: Record<string, [string, string]> = {
   ready: ['Ready', '실행 가능'],
   identical_destination: ['Identical copy exists', '동일 사본 있음'],
   destination_conflict: ['Destination conflict', '목적지 충돌'],
-  source_changed: ['Original changed', '원본이 변경됨'],
+  source_changed: ['Original changed or unavailable', '원본이 변경되었거나 확인할 수 없음'],
   note_changed: ['Markdown changed or missing', 'Markdown이 변경되었거나 없음'],
   copied: ['Copied', '복사됨'],
   moved: ['Moved', '이동됨'],
@@ -38,27 +38,27 @@ export class OriginalsModal extends Modal {
     const content = this.contentEl;
     const invalid = () => summary.empty();
     const scope = {selectedOnly: this.selectedCount > 0};
-    new Setting(content).setName(this.t('Action', '작업'))
-      .setDesc(this.t('The relative folder structure is preserved. OCR members of a ZIP are copied out individually.',
-        '상대 폴더 구조를 유지합니다. ZIP 안의 OCR 대상은 멤버별로 복사합니다.'))
+    const actionSetting = new Setting(content).setName(this.t('Action', '작업'))
+      .setDesc(this.t('The relative folder structure is preserved. A ZIP with listed members moves only when every member is complete and in scope. OCR and unresolved actions copy individual members that need OCR.',
+        '상대 폴더 구조를 유지합니다. 멤버 목록이 있는 ZIP은 모든 멤버가 완료되고 작업 범위에 포함된 경우에만 이동합니다. OCR 대상 및 미완료 원본 작업에서는 ZIP 안의 OCR 대상만 개별 복사합니다.'))
       .addDropdown(dropdown => dropdown.addOptions({
         'copy-ocr': this.t('Copy OCR originals', 'OCR 대상 원본 복사'),
         'move-ocr': this.t('Move OCR originals', 'OCR 대상 원본 이동'),
         'move-complete': this.t('Move completed originals', '완료 원본 이동'),
-        'move-pending': this.t('Move all unresolved originals', '미완료 원본 모두 이동'),
+        'move-pending': this.t('Move unresolved originals', '미완료 원본 이동'),
       }).setValue(this.mode).onChange(value => { this.mode = value as OriginalMode; invalid(); }));
-    new Setting(content).setName(this.t('Destination', '목적지'))
-      .setDesc(this.t('An absolute local folder. Leave blank to use the job output folder.',
-        '로컬 폴더의 절대 경로입니다. 비워두면 작업의 출력 폴더 아래에 정리합니다.'))
+    const destinationSetting = new Setting(content).setName(this.t('Destination', '목적지'))
+      .setDesc(this.t('Leave blank to use a subfolder of the job output. For a custom destination, enter an absolute local path outside the input folders or under the job output.',
+        '비워두면 작업의 출력 폴더 아래에 정리합니다. 직접 지정하려면 입력 폴더 바깥이나 작업의 출력 폴더 아래에 있는 로컬 절대 경로를 입력하세요.'))
       .addText(input => input.onChange(value => { this.destination = value.trim(); invalid(); }));
-    new Setting(content).setName(this.t('Only selected results', '선택 항목만'))
-      .setDesc(this.t('To move reviewed originals, select their completed rows in Document results.',
-        '검토한 원본만 이동하려면 문서 처리 결과에서 해당 완료 행을 선택하세요.'))
+    const scopeSetting = new Setting(content).setName(this.t('Only selected results', '선택 항목만'))
+      .setDesc(this.t('Select rows in Document results to limit the scope. With this off or no rows selected, Preview includes the entire job, including rows hidden by filters.',
+        '작업 범위를 좁히려면 문서 처리 결과에서 해당 행을 선택하세요. 이 옵션이 꺼져 있거나 선택한 행이 없으면 필터로 숨긴 행까지 전체 작업을 미리봅니다.'))
       .addToggle(toggle => toggle.setDisabled(!this.selectedCount).setValue(scope.selectedOnly).onChange(value => {
         scope.selectedOnly = value;
         invalid();
       }));
-    new Setting(content).addButton(button => button.setButtonText(this.t('Preview', '미리보기'))
+    const previewSetting = new Setting(content).addButton(button => button.setButtonText(this.t('Preview', '미리보기'))
       .setCta().onClick(() => execute()));
     const summary = content.createDiv();
 
@@ -66,9 +66,15 @@ export class OriginalsModal extends Modal {
       if (this.busy) return;
       this.busy = true;
       const options = [this.mode, this.destination, scope.selectedOnly] as const;
+      if (token) {
+        actionSetting.setDisabled(true);
+        destinationSetting.setDisabled(true);
+        scopeSetting.setDisabled(true);
+        previewSetting.setDisabled(true);
+      }
       try {
         const plan = await this.organize(...options, token);
-        if (this.mode !== options[0] || this.destination !== options[1] || scope.selectedOnly !== options[2]) return;
+        if (!token && (this.mode !== options[0] || this.destination !== options[1] || scope.selectedOnly !== options[2])) return;
         summary.empty();
         if (plan.status === 'upgrade_core') {
           summary.createEl('p', {text: this.t('Update markitdown-gc in the engine environment to use this action.',
@@ -88,6 +94,12 @@ export class OriginalsModal extends Modal {
         new Notice(this.t('Could not organize originals. Check the destination and the local engine.',
           '원본을 정리하지 못했습니다. 목적지와 로컬 엔진을 확인하세요.'));
       } finally {
+        if (token) {
+          actionSetting.setDisabled(false);
+          destinationSetting.setDisabled(false);
+          scopeSetting.setDisabled(!this.selectedCount);
+          previewSetting.setDisabled(false);
+        }
         this.busy = false;
       }
     };
@@ -122,8 +134,11 @@ export class OriginalsModal extends Modal {
           .setDisabled(start + 25 >= plan.rows.length).onClick(() => { page++; render(); }));
       for (const row of plan.rows.slice(start, start + 25)) {
         const operation = row.operation === 'move' ? this.t('Move', '이동') : this.t('Copy', '복사');
+        const path = row.status === 'move_reverted'
+          ? `${this.t('Attempted destination', '이동 시도 목적지')} · ${row.target}`
+          : row.recovery_path ?? row.target;
         new Setting(list).setClass('mdflow-original-transfer').setName(row.relative)
-          .setDesc(`${operation} · ${labels(row.status)} · ${row.recovery_path ?? row.target}`);
+          .setDesc(`${operation} · ${labels(row.status)} · ${path}`);
       }
     };
     render();
