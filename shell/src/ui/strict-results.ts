@@ -104,7 +104,10 @@ export class StrictResultsModal extends Modal {
   private includeLocalPaths = false;
   constructor(app: App, private result: StrictResult, private locale: UiLocale, private actions: Actions) { super(app); }
   private t(en: string, ko: string): string { return this.locale === 'ko' ? ko : en; }
-  override onOpen(): void { this.render(); }
+  override onOpen(): void {
+    this.modalEl.addClass('mdflow-modal-wide');
+    this.render();
+  }
   private async perform(action: () => Promise<unknown>): Promise<void> {
     if (this.busy) return;
     this.busy = true;
@@ -137,7 +140,8 @@ export class StrictResultsModal extends Modal {
     const selected = [...this.selected];
     new Setting(el).setName(this.t('Include full local paths in CSV','CSV에 로컬 전체 경로 포함'))
       .addToggle(toggle => toggle.setValue(this.includeLocalPaths).onChange(value => { this.includeLocalPaths = value; }));
-    const batch = new Setting(el).setName(this.t('Selected ', '선택 ') + selected.length + ' / ' + rows.length);
+    const batch = new Setting(el).setClass('mdflow-strict-actions')
+      .setName(this.t('Selected ', '선택 ') + selected.length + ' / ' + rows.length);
     batch.addButton(button => button.setButtonText(this.t('Select all matching','필터 결과 전체 선택'))
       .setDisabled(!rows.length).onClick(() => { this.selected = new Set(rows); this.render(); }));
     batch.addButton(button => button.setButtonText(this.t('Clear selection','선택 해제'))
@@ -156,8 +160,8 @@ export class StrictResultsModal extends Modal {
         return [...counts].map(([status,n]) => label(status) + ' ' + n).join(' · ');
       })));
     for (const row of rows.slice(start,start+25)) {
-      const item = new Setting(el).setName(row.source.relativePath).setDesc([label(row.outcome),
-        label(row.reason), row.action && label(row.action)].filter(Boolean).join(' · '));
+      const item = new Setting(el).setClass('mdflow-strict-actions').setName(row.source.relativePath)
+        .setDesc([label(row.outcome), label(row.reason), row.action && label(row.action)].filter(Boolean).join(' · '));
       item.addToggle(toggle => toggle.setValue(this.selected.has(row)).onChange(checked => {
         if (checked) this.selected.add(row); else this.selected.delete(row);
         this.render();

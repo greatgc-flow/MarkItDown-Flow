@@ -359,6 +359,25 @@
   font-family: var(--font-monospace);
 }
 
+.mdflow-strict-actions.setting-item {
+  flex-wrap: wrap;
+  gap: var(--size-4-2) var(--size-4-4);
+}
+
+.mdflow-strict-actions > .setting-item-info {
+  flex: 1 1 12rem;
+  min-width: 0;
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+
+.mdflow-strict-actions > .setting-item-control {
+  flex: 1 1 23rem;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  min-width: 0;
+}
+
 .mdflow-history-table .mdflow-cell-path {
   max-width: 22em;
 }
