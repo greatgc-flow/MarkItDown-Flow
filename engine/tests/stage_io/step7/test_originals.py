@@ -1,3 +1,5 @@
+import pytest
+
 from mdflow.originals import candidates
 
 
@@ -12,7 +14,9 @@ def row(*, name="original.txt", member=(), outcome="complete", reason="direct", 
     }
 
 
-def test_checked_completion_groups_every_member_before_moving_zip():
+@pytest.mark.req("REQ-CLS-05", "REQ-WRT-01")
+@pytest.mark.cov("S0", "FM0")
+def test_T_CLI_12_checked_completion_groups_every_member_before_moving_zip():
     archive = row(name="original.zip", member=("work/readable.txt",))
     unselected = row(name="original.zip", member=("work/other.txt",), selected=False)
     assert list(candidates([archive, unselected], "move-complete")) == []
@@ -22,7 +26,9 @@ def test_checked_completion_groups_every_member_before_moving_zip():
     assert len(item["notes"]) == 2
 
 
-def test_ocr_scope_preserves_archive_paths_and_excludes_other_reasons():
+@pytest.mark.req("REQ-CLS-05", "REQ-RPT-01")
+@pytest.mark.cov("S0", "FM0")
+def test_T_CLI_13_ocr_scope_preserves_archive_paths_and_excludes_other_reasons():
     archive = row(name="original.zip", member=("folder/nested.zip", "scan.pdf"),
                   outcome="excluded", reason="ocr_required")
     readable = row(name="original.zip", member=("readable.txt",))
