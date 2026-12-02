@@ -13,3 +13,13 @@ Round 9 (merged): R37 Keep OCR pending, R38 cache at `~/.mdflow/cache` outside t
 History: round reviews and fix reports (R3..R33, M1..M8, including M3_ENGINE_FIXES.md) are archived in [review/INDEX.md](review/INDEX.md) with commit-pinned links.
 
 Collaboration record (requirements, design index, process, progress, results, next steps): [COLLAB.md](COLLAB.md).
+
+## Agent context (moved from assistant memory, 2026-12-03)
+
+- Current release is 2.2.0 (Latest); strict workflow uses Core 0.3.12 and protocol 2. See [PRE_TDD_SPEC_EN.md](../strict-markdown/PRE_TDD_SPEC_EN.md) and [90_ACCEPTANCE.md](90_ACCEPTANCE.md).
+- Owner-only open items: complete MAN-04 against the intended current release (confirm target before rehearsal), and gather REQ-PKG-19/21 external evidence. Existing owner status is recorded above and in the acceptance doc.
+- Release evidence freezes dependency/reference bytes per run. Re-resolve `reference-requirements.txt` and `NOTICE.txt` at each freeze; only the final release run's frozen bytes are authoritative.
+- For changes to `engine/src`, re-record FX-71 with `python -I tools/record_protocol.py --engine-src engine/src`.
+- Windows peer workflow: use `D:/Engram2/_sys/data/temp/gc_venv/Scripts/python.exe` explicitly; bare `python` may wait for approval. Check `pip show peerhub` before installs; do not downgrade an installed newer version.
+- Peer review quirks: headless ag may deny file reads, so provide relevant text inline and start a new stream after `ask_denied_empty`; keep prompts under ~20 KB. Do not run peerhub from the repo cwd because it can create `.peerhub/core.db` there; set `PEERHUB_DB` to an external workspace path.
+- Git Bash `tar` interprets `D:` as a remote host; use `C:\Windows\System32\tar.exe` for Windows drive paths.
