@@ -21,5 +21,7 @@ Collaboration record (requirements, design index, process, progress, results, ne
 - Release evidence freezes dependency/reference bytes per run. Re-resolve `reference-requirements.txt` and `NOTICE.txt` at each freeze; only the final release run's frozen bytes are authoritative.
 - For changes to `engine/src`, re-record FX-71 with `python -I tools/record_protocol.py --engine-src engine/src`.
 - Windows peer workflow: use `D:/Engram2/_sys/data/temp/gc_venv/Scripts/python.exe` explicitly; bare `python` may wait for approval. Check `pip show peerhub` before installs; do not downgrade an installed newer version.
+- Peer tests: run `<gc_venv python> D:/Engram2/_sys/tools/devbin/pt.py [--src DIR]... [--tmp DIR] -- <pytest args>` instead of env-prefixed pytest. Peers read and write only inside their `-w` worktree, so evidence files go under `<worktree>/build/` (gitignored); the lead does commits and pushes.
+- Line endings: the repo is LF via `.gitattributes` (golden, fixtures and fx71 are `-text`); check `git ls-files --eol` before byte-level EOL work.
 - Peer review quirks: headless ag may deny file reads, so provide relevant text inline and start a new stream after `ask_denied_empty`; keep prompts under ~20 KB. Do not run peerhub from the repo cwd because it can create `.peerhub/core.db` there; set `PEERHUB_DB` to an external workspace path.
 - Git Bash `tar` interprets `D:` as a remote host; use `C:\Windows\System32\tar.exe` for Windows drive paths.
