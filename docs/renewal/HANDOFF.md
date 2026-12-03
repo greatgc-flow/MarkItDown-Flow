@@ -1,4 +1,4 @@
-# Handoff for the 2.2.0 release candidate
+# Handoff: 2.2.0 released
 
 The strict workflow requires Core 0.3.12 and protocol 2. See [the implementation specification](../strict-markdown/PRE_TDD_SPEC_EN.md) for classification and partial-export rules.
 
